@@ -8,11 +8,12 @@
 ./gradlew build
 ```
 
-Результат: `build/libs/outbreak-1.0.0.jar` (имя = `mod_id` + `mod_version` из `gradle.properties`). В jar включается `LICENSE` (S12.2); файлы `.bbmodel` и кэш datagen исключены.
+Результат: `build/libs/outbreak-1.1.0.jar` (имя = `mod_id` + `mod_version` из `gradle.properties`). В jar включается `LICENSE` (S12.2); файлы `.bbmodel` и кэш datagen исключены.
+Релиз 1.1.0: jar 496 КБ, 297 файлов, 39+17+5 текстур внутри, исходники генератора не входят (S20.2).
 
 ## Версии
 
-- `gradle.properties: mod_version = 1.0.0` — единый источник версии (jar и `neoforge.mods.toml`, S12.1).
+- `gradle.properties: mod_version = 1.1.0` — единый источник версии (jar и `neoforge.mods.toml`, S12.1).
 - Обновление версии — один ключ; `neoforge.mods.toml` подставляет из шаблона `src/main/templates/`.
 
 ## CHANGELOG.md
@@ -24,8 +25,9 @@
 1. `./gradlew build` — зелёный, юнит-тесты пройдены.
 2. `./gradlew runGameTestServer` — все GameTest OK.
 3. `./gradlew runServer` — сервер стартует без ошибок в логе.
-4. `./gradlew runClient` — мод загружается, HUD виден.
-5. Jar открывается: `neoforge.mods.toml`, `LICENSE`, ресурсы на месте.
+4. `./gradlew runClient` — мод загружается, HUD виден; `/outbreak gallery all` показывает все модели.
+5. `/outbreak perf measure 20` с моделями и без — потеря в пределах `maxFpsDropPercent`.
+6. Jar открывается: `neoforge.mods.toml`, `LICENSE`, ресурсы на месте.
 
 ## Публикация
 
@@ -33,5 +35,5 @@
 
 ## См. также
 
-- [getting-started.md](Dev-Getting-Started) — окружение
-- [testing.md](Dev-Testing) — прогон тестов
+- [Начало работы](Dev-Getting-Started) — окружение
+- [Тестирование](Dev-Testing) — прогон тестов

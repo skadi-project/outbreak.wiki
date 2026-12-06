@@ -75,5 +75,5 @@ debug = true
 
 ## См. также
 
-- [presets.md](Config-Presets) — готовые наборы
-- [06-reference/config-reference.md](Ref-Config)
+- [Пресеты](Config-Presets) — готовые наборы
+- [Справочник конфига](Ref-Config)

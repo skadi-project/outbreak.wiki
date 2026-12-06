@@ -8,6 +8,7 @@
 |---|---|---|
 | Виды зомби | JSON в `data/outbreak/zombie_variants/` (датапак). Кодек `ZombieVariant`, reload-листенер | GameTest + сборка |
 | Рецепты и лут | Датапак: `data/outbreak/recipe/`, `data/outbreak/loot_table/`, loot modifiers | — |
+| Текстуры зомби | Свой PNG `assets/outbreak/textures/entity/infected_zombie/<id>.png` (и `_glow`, `_empowered`) — без правки кода | `TextureRegistryGameTest` |
 | Конфиг | Ключи `Config`/`ClientConfig` — все числа мода | — |
 | Команды | Ванильный `/outbreak` — тестовый вход во все системы | — |
 | Звуки через `sounds.json` | Переопределение звучания событий мода | `SoundEventsGameTest` |
@@ -20,6 +21,7 @@
 - Формат SavedData (`outbreak_wave_state`, `outbreak_event_state`) и attachment `infection_data` — обратная совместимость NBT поддерживается модом, но структура не документирована как API.
 - Пакеты (`outbreak:*_sync`) — версия протокола «1», формат полей может расширяться.
 - ID видов зомби (`outbreak:summon`, текстуры) — меняются при переработке контента.
+- `TextureRegistry`/`TextureFallback`/рендереры и слои (`Zombie*Layer`) — клиентская реализация внешнего вида; стабильно расширять через ресурсы (PNG), не через эти классы.
 
 ## Правила совместимости для дополнений
 
@@ -29,6 +31,7 @@
 
 ## См. также
 
-- [how-to-add-zombie-variant](Dev-HowTo-Zombie-Variant)
-- [writing-an-addon](Dev-Writing-An-Addon)
-- [../code-style.md](Dev-Code-Style)
+- [Новый вид зомби](Dev-HowTo-Zombie-Variant)
+- [Мод-дополнение](Dev-Writing-An-Addon)
+- [Стиль кода](Dev-Code-Style)
+- [Каталог моделей и текстур](Ref-Model-Catalog) — где лежат PNG и как они привязаны к id

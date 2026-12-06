@@ -72,5 +72,5 @@ debug = true
 
 ## См. также
 
-- [06-reference/config-reference.md](Ref-Config)
-- [recipes-cookbook.md](Config-Cookbook)
+- [Справочник конфига](Ref-Config)
+- [Рецепты настроек](Config-Cookbook)

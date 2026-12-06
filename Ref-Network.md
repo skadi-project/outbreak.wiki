@@ -7,7 +7,22 @@
 | `outbreak:wave_sync` | `WaveSyncPacket` | сервер → клиент | `wave: int`, `day: int`, `timeToNextWave: int`, `madness: boolean` | клиентский handler внутри класса → `WaveHUDPacketHandler`/`WaveHUD` | Вход игрока, загрузка мира, смена волны/суток/безумия |
 | `outbreak:zombie_sync` | `ZombieSyncPacket` | сервер → клиент | `cap: int` | клиентский handler внутри класса | Вход игрока, загрузка мира, `/outbreak cap` |
 | `outbreak:infection_sync` | `InfectionSyncPacket` | сервер → клиент | `stage: int` | клиентский handler внутри класса → `InfectionSymptomsHandler` | Вход игрока, смена стадии заражения (`InfectionSyncPacket.sendCurrent`) |
-| `outbreak:event_sync` | `EventSyncPacket` | сервер → клиент | список активных событий | клиентский handler внутри класса → `EventClientState`, `EventClientHandler` | Вход игрока, старт/конец события (`EventSyncPacket.sendToPlayer`, `sendToAll`) |
+| `outbreak:event_sync` | `EventSyncPacket` | сервер → клиент | `bloodMoon: boolean`, `blueMoon: boolean`, `fog: boolean` | клиентский handler внутри класса → `EventClientState`, `EventClientHandler` | Вход игрока, старт/конец события (`EventSyncPacket.sendToPlayer`, `sendToAll`) |
+
+## Синхронизация сущности зомби
+
+Вид, происхождение, круг босса и состояние умения идут не отдельными пакетами, а через **synched entity data** `InfectedZombie` (ванильный механизм, пакеты `clientbound/entity_data`):
+
+| `EntityDataAccessor` | Тип | Что |
+|---|---|---|
+| `DATA_ID_VARIANT` | int | числовой код варианта |
+| `DATA_ID_VARIANT_ID` | String | id вида (текстура, атрибуты) |
+| `DATA_ID_ORIGIN` | int | код `MobOrigins` |
+| `DATA_ID_ABILITY` | byte | `AbilityState` для позы |
+| `DATA_ID_BOSS_ROUND` | byte | круг босса (усиленный облик) |
+| `DATA_ID_PLAYER_UUID`, `DATA_ID_PLAYER_NAME` | Optional\<UUID\>, String | у двойника игрока |
+
+Поэтому рендерер клиента получает нужную текстуру и слой без собственного пакета.
 
 ## Как добавить пакет
 
@@ -15,4 +30,5 @@
 
 ## См. также
 
-- [05-developer/systems/networking.md](Dev-System-Networking) — поток данных клиент/сервер
+- [Сеть и пакеты](Dev-System-Networking) — поток данных клиент/сервер
+- [Производительность внешнего вида](Dev-Model-Performance) — слой свечения и усиления рисуются по synched-данным

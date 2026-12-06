@@ -1,6 +1,6 @@
 # Настройка мода
 
-Страница для тех, кто меняет настройки мода. Все ключи и значения по умолчанию — из кода (`Config.java`, `ClientConfig.java`); полный список — [06-reference/config-reference.md](Ref-Config).
+Страница для тех, кто меняет настройки мода. Все ключи и значения по умолчанию — из кода (`Config.java`, `ClientConfig.java`); полный список — [Справочник конфига](Ref-Config).
 
 ## Какие бывают файлы
 
@@ -41,7 +41,7 @@
 
 ## См. также
 
-- [server-config.md](Config-Server) — практические пояснения к каждому разделу
-- [client-config.md](Config-Client) — HUD и эффекты
-- [presets.md](Config-Presets) — готовые наборы значений
-- [recipes-cookbook.md](Config-Cookbook) — «как сделать X»
+- [Серверный конфиг](Config-Server) — практические пояснения к каждому разделу
+- [Клиентский конфиг](Config-Client) — HUD и эффекты
+- [Пресеты](Config-Presets) — готовые наборы значений
+- [Рецепты настроек](Config-Cookbook) — «как сделать X»

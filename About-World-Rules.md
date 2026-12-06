@@ -32,5 +32,5 @@
 
 ## См. также
 
-- [waves.md](About-Waves), [zombies.md](About-Zombies)
-- [../03-configuration/server-config.md](Config-Server) — ключи правил мира
+- [Волны](About-Waves), [Зомби](About-Zombies)
+- [Серверный конфиг](Config-Server) — ключи правил мира

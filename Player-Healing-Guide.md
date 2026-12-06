@@ -36,5 +36,5 @@
 
 ## См. также
 
-- [items-and-recipes.md](About-Items-And-Recipes) — рецепты
-- [infection.md](About-Infection) — механика заражения
+- [Предметы и рецепты](About-Items-And-Recipes) — рецепты
+- [Заражение](About-Infection) — механика заражения

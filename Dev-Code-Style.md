@@ -11,9 +11,10 @@
 | Javadoc | У публичных record/методов — назначение и контекст | `ZombieVariant` |
 | Сервер/клиент | Игровая логика только на сервере; клиент — только отображение | `@EventBusSubscriber(value = Dist.CLIENT)` |
 | Данные | Состояние переживает перезапуск: `SavedData`, attachment, сериализация (правило 5) | `WaveState`, `InfectionData` |
-| Производительность | Частотные ключи, бюджеты, кэши (правило 6) | `PerformanceBudget`, `StorageIndex` |
+| Производительность | Частотные ключи, бюджеты, кэши (правило 6) | `PerformanceBudget`, `StorageIndex`, `TextureFallback` (кэш проверок текстуры) |
 | Имена классов | Тематические, без суффиксов Manager/Handler без причины | `WaveStartAnnouncer`, `HordeHandler` |
-| Обработка ошибок | Безопасные fallback (вне диапазона конфига — дефолт NeoForge); `ErrorHandlingGameTest` проверяет устойчивость | — |
+| Обработка ошибок | Безопасные fallback (вне диапазона конфига — дефолт NeoForge; пропавшая текстура — вид 1.0); `ErrorHandlingGameTest` проверяет устойчивость | `TextureFallback` |
+| Клиентский код | Не попадает в общие классы: сторож `scripts/test_compat.py` (иначе падает выделенный сервер) | `TextureRegistry` (без клиентских зависимостей) |
 | Русский в комментариях/сообщениях | Допустим и принят для сообщений игрокам и комментариев задач | `EventState.start` |
 
 ## Как предлагать изменения
@@ -31,5 +32,5 @@
 
 ## См. также
 
-- [../extending/extension-points.md](Dev-Extension-Points)
-- [build-and-release.md](Dev-Build-And-Release)
+- [Точки расширения](Dev-Extension-Points)
+- [Сборка и публикация](Dev-Build-And-Release)

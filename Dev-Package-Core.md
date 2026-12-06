@@ -11,10 +11,12 @@
 | Класс | Роль | Важные методы |
 |---|---|---|
 | `Outbreak` | `@Mod("outbreak")`: регистрация реестров, конфигов, пакетов, `commonSetup` | конструктор, `sendToClient(ServerPlayer)` |
-| `CommandHandler` | Команда `/outbreak` (уровень 2) | `register(dispatcher)` |
+| `CommandHandler` | Команда `/outbreak` (уровень 2): волны, сутки, события, заражение, галерея, модель, стресс-тест | `register(dispatcher)` |
 | `OutbreakSounds` | DeferredRegister 11 звуковых событий | `SOUND_EVENTS` |
 | `PerformanceBudget` | Бюджет пересчётов путей в тик | — |
 | `DebugLogListener` | Лог волн/суток при `debug = true` | `onWaveStart`, `onDayStart` |
+| `ModelGallery` | Стенд моделей: группы `VARIANTS`/`BOSSES`/`CARRIERS`/`ALL`, метка `TAG` (не считается лимитом) | `spawn`, `clear`, `ids`, `isGallery` |
+| `PerfVerdict` | Вердикт по двум замерам кадра (порог `maxFpsDropPercent`, баннер «упёрся в лимит FPS»); без клиентских зависимостей | `evaluate` |
 
 ## Как это работает
 

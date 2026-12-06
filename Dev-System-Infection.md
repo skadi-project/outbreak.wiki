@@ -57,5 +57,5 @@
 
 ## См. также
 
-- [01-about/infection.md](Dev-Package-Infection) — для игроков
-- [02-player-guide/healing-guide.md](Player-Healing-Guide)
+- [Пакет infection](Dev-Package-Infection) — для игроков
+- [Лечение](Player-Healing-Guide)

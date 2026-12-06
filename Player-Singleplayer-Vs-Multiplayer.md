@@ -26,9 +26,9 @@
 
 - Согласуйте `maxZombiesPerPlayer` с числом игроков.
 - `/outbreak stress 100` перед открытием сервера: проверьте TPS под нагрузкой.
-- Администратору: [server-admin.md](Config-Server-Admin).
+- Администратору: [Администрирование](Config-Server-Admin).
 
 ## См. также
 
-- [installation.md](Player-Installation)
-- [../03-configuration/server-admin.md](Config-Server-Admin)
+- [Установка](Player-Installation)
+- [Администрирование](Config-Server-Admin)

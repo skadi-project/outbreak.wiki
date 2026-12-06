@@ -51,6 +51,8 @@ Wiki-документация мода «Outbreak» (NeoForge 1.21.1, Java 21). 
 
 Расширение: [точки расширения](Dev-Extension-Points) · [новый вид зомби](Dev-HowTo-Zombie-Variant) · [новое умение ИИ](Dev-HowTo-AI-Skill) · [новое событие](Dev-HowTo-Event) · [новый предмет и рецепт](Dev-HowTo-Item-And-Recipe) · [новый ключ конфига](Dev-HowTo-Config-Option) · [звук и перевод](Dev-HowTo-Sound-And-Lang) · [мод-дополнение](Dev-Writing-An-Addon)
 
+Внешний вид зомби (1.1): [производительность внешнего вида](Dev-Model-Performance) · [архетипы и модели-владельцы](Dev-Model-Archetypes) · [спецификация текстур](Dev-Model-Spec) · [стиль-гайд](Dev-Model-Style) · [инвентаризация текстур 1.0](Dev-Model-Textures-V1) · [каталог моделей и текстур](Ref-Model-Catalog)
+
 Прочее: [тестирование](Dev-Testing) · [отладка](Dev-Debugging) · [стиль кода](Dev-Code-Style) · [сборка и публикация](Dev-Build-And-Release) · [известные проблемы](Dev-Known-Issues)
 
 ## Справочники
@@ -70,6 +72,6 @@ Wiki-документация мода «Outbreak» (NeoForge 1.21.1, Java 21). 
 | Minecraft | 1.21.1 |
 | Загрузчик | NeoForge 21.1.268 |
 | Java | 21 |
-| Версия мода | 1.0.0 |
+| Версия мода | 1.1.0 |
 | ModID | `outbreak` |
 | Команда мода | `/outbreak` (уровень оператора) |

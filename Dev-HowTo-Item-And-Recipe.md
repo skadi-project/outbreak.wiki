@@ -62,5 +62,5 @@ public static final DeferredItem<Item> SPLINT = ITEMS.registerItem("splint",
 
 ## См. также
 
-- [06-reference/data-files-reference.md](Ref-Data-Files) — файлы рецептов
+- [Файлы данных](Ref-Data-Files) — файлы рецептов
 - [how-to-add-sound-and-lang](Dev-HowTo-Sound-And-Lang)

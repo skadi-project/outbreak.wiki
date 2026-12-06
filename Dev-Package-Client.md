@@ -14,8 +14,14 @@
 | `WaveHUDPacketHandler` | Приём `wave_sync`/`zombie_sync` | обновление клиентского состояния |
 | `InfectionSymptomsHandler` | Сердцебиение (`heartbeatEnabled`), затемнение экрана, бейдж стадии | `onClientTickPost`, `onRenderGuiPost` |
 | `EventClientHandler` / `EventClientState` | Эффекты событий: туман, цвет неба кровавой луны | `onComputeFogColor`, `onRenderFog`, `onClientTick` |
-| `InfectedZombieClient` | Регистрация рендерера | `onRegisterRenderers` |
-| `InfectedZombieRenderer` | Текстура зомби по виду (`ZombieVariant.textureLocation`) | — |
+| `InfectedZombieClient` | Регистрация рендереров зомби (`InfectedZombieRenderer`, `InfectedZombieVillagerRenderer`) | `onRegisterRenderers` |
+| `InfectedZombieRenderer` | Текстура зомби по `TextureRegistry`; навешивает три слоя; масштаб модели босса | `getTextureLocation`, `scale` |
+| `InfectedZombieVillagerRenderer` | Собственная текстура зомби-жителя (`customZombieVillager`) | `getTextureLocation` |
+| `ZombieGlowLayer` | Слой свечения `RenderType.eyes` у 17 видов | `render` |
+| `ZombieEmpoweredLayer` | Слой усиленного облика босса второго круга | `render` |
+| `ZombieRotLayer` | Слой «гниль» у двойника игрока (`double_rot.png`) | `render` |
+| `ClientPerfHandler` | Клиентская команда `/outbreak perf`: замер времени кадра, переключение `customModels` | `onRegisterCommands`, `onClientTick` |
+| `PerfVerdict` | Оценка двух замеров кадра и сравнение с `maxFpsDropPercent` (клиентских зависимостей нет, проверяется серверным тестом) | `evaluate` |
 
 ## Как это работает
 
@@ -36,7 +42,15 @@ flowchart LR
 
 ## Конфиг
 
-Клиентский (`ClientConfig`): `hudEnabled`, `hudX`, `hudY`, `hudScale`, `hudShowCap`, `heartbeatEnabled`, `screenEffectsEnabled`, `symptomsBadgeEnabled`.
+Клиентский (`ClientConfig`): `hudEnabled`, `hudX`, `hudY`, `hudScale`, `hudShowCap`, `heartbeatEnabled`, `screenEffectsEnabled`, `symptomsBadgeEnabled`, `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`.
+
+Внешний вид:
+- `customModels=false` — рендерер отдаёт текстуру 1.0; слои проверяют ту же настройку и не рисуются.
+- `modelGlow=false` — слой свечения не включается (`ZombieGlowLayer`).
+- `customZombieVillager=false` — `InfectedZombieVillagerRenderer` вызывает `super.getTextureLocation`, то есть ванильную текстуру.
+- `maxFpsDropPercent` — только порог вердикта `PerfVerdict` в `/outbreak perf measure`.
+
+`TextureFallback` кэширует решение по id, поэтому изменение настроек и смена ресурспака требуют сброса кэша — он происходит на `ResourceManager`-reload (`F3+T`).
 
 ## Как расширять
 
@@ -56,4 +70,7 @@ flowchart LR
 - `src/main/java/com/skadiproject/outbreak/WaveHUD.java`, `WaveHUDRenderer.java`, `WaveHUDPacketHandler.java`
 - `src/main/java/com/skadiproject/outbreak/InfectionSymptomsHandler.java`
 - `src/main/java/com/skadiproject/outbreak/EventClientHandler.java`, `EventClientState.java`
-- `src/main/java/com/skadiproject/outbreak/InfectedZombieClient.java`, `InfectedZombieRenderer.java`
+- `src/main/java/com/skadiproject/outbreak/InfectedZombieClient.java`, `InfectedZombieRenderer.java`, `InfectedZombieVillagerRenderer.java`
+- `src/main/java/com/skadiproject/outbreak/ZombieGlowLayer.java`, `ZombieEmpoweredLayer.java`, `ZombieRotLayer.java`
+- `src/main/java/com/skadiproject/outbreak/ClientPerfHandler.java`
+- `src/main/java/com/skadiproject/outbreak/TextureRegistry.java`, `TextureFallback.java` — данные, но используются клиентом

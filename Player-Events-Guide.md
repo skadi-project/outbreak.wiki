@@ -36,5 +36,5 @@
 
 ## См. также
 
-- [events.md](About-Events)
-- [first-days.md](Player-First-Days) — база укрытия
+- [События](About-Events)
+- [Первые дни](Player-First-Days) — база укрытия

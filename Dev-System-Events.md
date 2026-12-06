@@ -48,5 +48,5 @@
 
 ## См. также
 
-- [01-about/events.md](About-Events) — для игроков
-- [wave-system.md](Dev-System-Wave) — откуда берётся смена дня
+- [События](About-Events) — для игроков
+- [Система волн](Dev-System-Wave) — откуда берётся смена дня

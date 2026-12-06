@@ -53,5 +53,5 @@
 
 ## См. также
 
-- [05-developer/extending/how-to-add-sound-and-lang.md](Dev-HowTo-Sound-And-Lang) — как добавить ключ
-- [06-reference/data-files-reference.md](Ref-Data-Files) — файлы ресурсов
+- [Звук и перевод](Dev-HowTo-Sound-And-Lang) — как добавить ключ
+- [Файлы данных](Ref-Data-Files) — файлы ресурсов

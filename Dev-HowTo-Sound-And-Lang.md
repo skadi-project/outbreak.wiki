@@ -58,5 +58,5 @@ public static final Supplier<SoundEvent> METEOR_WHISTLE = register("meteor_whist
 
 ## См. также
 
-- [06-reference/lang-keys-reference.md](Ref-Lang-Keys)
-- [06-reference/registry-reference.md](Ref-Registry) — звуковые события
+- [Ключи локализации](Ref-Lang-Keys)
+- [Реестр идентификаторов](Ref-Registry) — звуковые события

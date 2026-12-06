@@ -10,8 +10,8 @@
 
 | Класс | Роль | Важные члены |
 |---|---|---|
-| `Config` | 134 ключа геймплея | `SPEC`, статические `*Value`-поля |
-| `ClientConfig` | 11 ключей HUD и симптомов | `SPEC` |
+| `Config` | 138 ключей геймплея | `SPEC`, статические `*Value`-поля |
+| `ClientConfig` | 12 ключей HUD, симптомов и внешнего вида | `SPEC` |
 
 ## Как это работает
 
@@ -20,6 +20,8 @@
 ## Данные
 
 Файл `config/outbreak-common.toml` (один на запуск, без секций — все ключи в корне) и `config/outbreak-client.toml`.
+
+Клиентские ключи внешнего вида (1.1): `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`. `customModels` и `modelGlow` читаются рендерером на каждом кадре, поэтому `false` действует сразу после переключения. Полные таблицы — [справочник конфига](Ref-Config).
 
 ## Как расширять
 

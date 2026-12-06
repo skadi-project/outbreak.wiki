@@ -84,5 +84,5 @@
 
 ## См. также
 
-- [06-reference/data-files-reference.md](Ref-Data-Files) — полный список файлов мода
-- [06-reference/registry-reference.md](Ref-Registry) — ID видов
+- [Файлы данных](Ref-Data-Files) — полный список файлов мода
+- [Реестр идентификаторов](Ref-Registry) — ID видов

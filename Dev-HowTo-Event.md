@@ -69,4 +69,4 @@ public final class MeteorHandler {
 ## См. также
 
 - [how-to-add-config-option](Dev-HowTo-Config-Option)
-- [../systems/data-and-persistence.md](Dev-System-Persistence) — персистентность
+- [Данные и сохранение](Dev-System-Persistence) — персистентность

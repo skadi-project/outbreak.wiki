@@ -44,5 +44,5 @@ registrar.playToClient(TYPE, STREAM_CODEC, WaveSyncPacket::handle);
 
 ## См. также
 
-- [06-reference/network-reference.md](Ref-Network) — таблица
-- [data-and-persistence.md](Dev-System-Persistence) — что хранится на сервере
+- [Сетевые пакеты](Ref-Network) — таблица
+- [Данные и сохранение](Dev-System-Persistence) — что хранится на сервере

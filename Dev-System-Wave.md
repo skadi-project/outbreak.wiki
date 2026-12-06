@@ -43,5 +43,5 @@
 
 ## См. также
 
-- [01-about/waves.md](About-Waves) — для игроков
-- [event-system.md](Dev-System-Events) — события мира
+- [Волны](About-Waves) — для игроков
+- [Система событий](Dev-System-Events) — события мира

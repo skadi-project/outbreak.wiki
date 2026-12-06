@@ -52,5 +52,5 @@ case AMBUSH -> Config.SKILL_AMBUSH_WAVE.get();
 
 ## См. также
 
-- [../systems/zombie-ai.md](Dev-System-Zombie-AI) — существующие умения
-- [../systems/performance.md](Dev-System-Performance)
+- [ИИ зомби](Dev-System-Zombie-AI) — существующие умения
+- [Производительность](Dev-System-Performance)

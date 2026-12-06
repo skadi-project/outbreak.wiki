@@ -35,6 +35,6 @@
 
 ## См. также
 
-- [events-guide.md](Player-Events-Guide) — пошаговые действия
-- [../03-configuration/server-config.md](Config-Server) — все параметры событий
-- [../05-developer/systems/event-system.md](Dev-System-Events) — как устроено внутри
+- [События в игре](Player-Events-Guide) — пошаговые действия
+- [Серверный конфиг](Config-Server) — все параметры событий
+- [Система событий](Dev-System-Events) — как устроено внутри
