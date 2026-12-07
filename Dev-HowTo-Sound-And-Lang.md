@@ -31,7 +31,7 @@ public static final Supplier<SoundEvent> METEOR_WHISTLE = register("meteor_whist
 
 ## Шаг 4. Переводы
 
-`assets/outbreak/lang/ru_ru.json` и `en_us.json` (42 ключа каждый):
+`assets/outbreak/lang/ru_ru.json` и `en_us.json` (61 ключ каждый):
 
 ```json
 "item.outbreak.splint": "Шина",

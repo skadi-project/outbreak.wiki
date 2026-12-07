@@ -20,7 +20,7 @@ public static final DeferredItem<Item> SPLINT = ITEMS.registerItem("splint",
 
 ## Шаг 3. Творческая вкладка
 
-В `Outbreak.addCreative` — `event.accept(SPLINT);` в блоке `CreativeModeTabs.TOOLS_AND_UTILITIES`.
+С 1.2.0 содержимое вкладки строится из реестров (`CreativeTabContent.groupOf`): новый предмет попадает во вкладку «Outbreak» **автоматически** — по классификации `BlockItem` → Блоки, `MedicalItem` → Лечение (SERUM → Трофеи), еда (`DataComponents.FOOD`) → Еда и материалы. Обработчик `Outbreak.addCreative` удалён: ничего дописывать не нужно; неклассифицированный предмет пропускается с предупреждением в лог.
 
 ## Шаг 4. Рецепт
 

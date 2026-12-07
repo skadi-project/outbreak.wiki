@@ -33,7 +33,9 @@
 | `PlayerEvent.PlayerLoggedInEvent` | `Outbreak.onPlayerLoggedIn` | Синхронизация волны, лимита, заражения и событий при входе |
 | `ServerStoppedEvent` | `Outbreak`, `WaveEventSubscriber` | Логирование, очистка состояния |
 | `EntityAttributeCreationEvent` (мод-шина) | `Outbreak` (конструктор) | Атрибуты `infected_zombie` как у ванильного зомби |
-| `BuildCreativeModeTabContentsEvent` (мод-шина) | `Outbreak.addCreative` | Предметы мода во вкладке инструментов |
+| `RegisterColorHandlersEvent.Item` (мод-шина, `EggClient`) | `onRegisterItemColors` | Тонирование слоёв яиц призыва (`EggColors`) |
+
+`BuildCreativeModeTabContentsEvent` мод больше не слушает: с 1.2.0 содержимое вкладки строит `CreativeTabContent.displayItems` прямо в билдере вкладки (`displayItems`), а ванильные вкладки мод не трогает.
 | `RegisterPayloadHandlersEvent` (мод-шина) | `WaveSyncPacket`, `ZombieSyncPacket`, `InfectionSyncPacket`, `EventSyncPacket` | Регистрация сетевых пакетов (версия «1») |
 | `FinalizeSpawnEvent` | `ZombieCapHandler` | Лимиты спавна; галерейные зомби (`ModelGallery.TAG`) в лимит не входят |
 

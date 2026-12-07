@@ -26,7 +26,7 @@
 | `outbreak:antidote_syringe` | MedicalItem | Шприц с антидотом | Лечение заражения с шансом по стадии |
 | `outbreak:antiseptic` | AntisepticItem | Антисептик | Очищает заражённое мясо, 4 применения |
 | `outbreak:boss_serum` | MedicalItem (EPIC) | Редкая сыворотка | Трофей боссов, гарантированное лечение |
-| `outbreak:example_block`, `outbreak:example_item` | Item/Block | — | Заглушки MDK, не геймплей |
+| `outbreak:infected_zombie_egg` | InfectedZombieEggItem | Яйцо призыва (вкладке соответствует 35 стеков) | Призыв зомби мода: вид или носитель в компоненте `outbreak:zombie_spawn`; только Креатив ([Креатив и вкладка мода](About-Creative-Tab)) |
 
 ## Прочие реестры
 
@@ -35,7 +35,8 @@
 | `outbreak:infection_data` | AttachmentType (данные игрока) | Стадия, таймеры, дебаффы, счётчик Нижнего мира (`InfectionData`) |
 | `outbreak:medical_loot` | сериализатор GlobalLootModifier | Лекарства в сундуках структур (`MedicalLootModifier`) |
 | `outbreak:nether_loot` | сериализатор GlobalLootModifier | Стержни ифрита в крепостях (`NetherLootModifier`) |
-| `outbreak:example_tab` | CreativeModeTab | Заглушка MDK |
+| `outbreak:outbreak` | CreativeModeTab | Вкладка Креатива мода: все предметы и яйца призыва (`CreativeTabContent`) |
+| `outbreak:zombie_spawn` | DataComponentType | Содержимое яйца призыва: вид или носитель (`ZombieSpawn`) |
 
 ## Звуковые события (`OutbreakSounds.java`)
 
@@ -91,6 +92,7 @@
 ## См. также
 
 - [Зомби](About-Zombies) — описание видов для игроков
+- [Креатив и вкладка мода](About-Creative-Tab) — вкладка и яйца призыва
 - [Новый вид зомби](Dev-HowTo-Zombie-Variant) — как добавить вид
 - [Каталог моделей и текстур](Ref-Model-Catalog) — все id и их PNG
 - [Файлы данных](Ref-Data-Files) — где лежат текстуры и JSON

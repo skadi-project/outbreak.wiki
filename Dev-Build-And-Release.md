@@ -8,12 +8,12 @@
 ./gradlew build
 ```
 
-Результат: `build/libs/outbreak-1.1.0.jar` (имя = `mod_id` + `mod_version` из `gradle.properties`). В jar включается `LICENSE` (S12.2); файлы `.bbmodel` и кэш datagen исключены.
-Релиз 1.1.0: jar 496 КБ, 297 файлов, 39+17+5 текстур внутри, исходники генератора не входят (S20.2).
+Результат: `build/libs/outbreak-1.2.0.jar` (имя = `mod_id` + `mod_version` из `gradle.properties`). В jar включается `LICENSE` (S12.2); файлы `.bbmodel` и кэш datagen исключены.
+Релиз 1.1.0: jar 496 КБ, 297 файлов, 39+17+5 текстур внутри, исходники генератора не входят (S20.2). Релиз 1.2.0: jar 531 КБ, 318 файлов (плюс вкладка, текстура мяса, пара текстур яйца и переводы яиц).
 
 ## Версии
 
-- `gradle.properties: mod_version = 1.1.0` — единый источник версии (jar и `neoforge.mods.toml`, S12.1).
+- `gradle.properties: mod_version = 1.2.0` — единый источник версии (jar и `neoforge.mods.toml`, S12.1).
 - Обновление версии — один ключ; `neoforge.mods.toml` подставляет из шаблона `src/main/templates/`.
 
 ## CHANGELOG.md

@@ -31,6 +31,18 @@
 | `ZombieRotLayer` | Слой «гниль» у двойника игрока | [client](Dev-Package-Client) |
 | `AbilityState` | Состояние умения (SPIT/SCREAM/BREAK/BUILD/CLIMB) для поз | [mob](Dev-Package-Mob) |
 
+## Креатив и яйца призыва (1.2)
+
+| Класс | Роль | Страница |
+|---|---|---|
+| `CreativeTabContent` | Содержимое вкладки из реестров по группам, яйца из каталога | [core](Dev-Package-Core) |
+| `InfectedZombieEggItem` | Яйцо призыва: ПКМ-спавн, раздатчик, названия, расход | [core](Dev-Package-Core) |
+| `ZombieEggCatalog` | Каталог яиц: базовый, 14 видов, 5 боссов, 15 носителей | [core](Dev-Package-Core) |
+| `ZombieSpawn` | Компонент данных яйца (вид или носитель), кодек и сетевой кодек | [core](Dev-Package-Core) |
+| `EggColors` | Цвета яиц: виды — из id, носители — смесь ванильного яйца с зелёным | [core](Dev-Package-Core) |
+| `EggClient` | Клиентское тонирование двух слоёв модели яйца | [client](Dev-Package-Client) |
+| `WarnOnce` | Одно предупреждение в лог на идентификатор | [core](Dev-Package-Core) |
+
 ## Волны
 
 | Класс | Роль | Страница |
@@ -118,7 +130,7 @@
 |---|---|---|
 | `CommandHandler` | Команда `/outbreak` (галерея, модель, стресс-тест) | [core](Dev-Package-Core) |
 | `OutbreakSounds` | Звуковые события | [core](Dev-Package-Core) |
-| 23 класса `*GameTest` | 205 методов игровых тестов | [testing](Dev-Testing) |
+| 27 классов `*GameTest` | 206 методов игровых тестов (вкладка: `CreativeTabGameTest`, `CreativeBehaviorGameTest`; яйца: `ZombieEggGameTest`, `EggErrorGameTest`) | [testing](Dev-Testing) |
 
 ## См. также
 

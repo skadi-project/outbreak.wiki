@@ -29,6 +29,10 @@
 
 Прерывание: `MedicalInterruptHandler` слушает `LivingIncomingDamageEvent` (если `interruptUseOnDamage`).
 
+## Вкладка Креатива (1.2)
+
+Все предметы группы лежат только во вкладке «Outbreak». Классификация по коду (`CreativeTabContent.groupOf`): `MedicalItem` → «Лечение», а `UseKind.SERUM` → «Трофеи»; еда (`infected_meat`) → «Еда и материалы». Антисептик попадает во вкладку стеком с полной прочностью (`getDefaultInstance`). См. [Креатив и вкладка мода](About-Creative-Tab).
+
 ## Данные
 
 Рецепты — `data/outbreak/recipe/*.json` (7 шт.); лут-модификаторы — `data/outbreak/loot_modifiers/` + `data/neoforge/loot_modifiers/global_loot_modifiers.json`.

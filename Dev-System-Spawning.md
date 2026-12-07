@@ -20,6 +20,18 @@
 
 Зомби, поставленные галереей (`ModelGallery.TAG`), не считаются в лимитах `ZombieCapHandler`.
 
+## Спавн яйцом призыва (1.2)
+
+Яйцо призыва (`outbreak:infected_zombie_egg`, [Креатив и вкладка мода](About-Creative-Tab)) спавнит зомби напрямую (`InfectedZombieEggItem.spawnZombie`, `addFreshEntity`), минуя `FinalizeSpawnEvent` — как команда:
+
+| Свойство | Значение |
+|---|---|
+| Тип спавна | `SPAWN_EGG` — лимиты `ZombieCapHandler` не применяются (`isCappedSpawnType` их не видит) |
+| Логика | Общая с `/outbreak summon`: вид через `setVariantId` + `applyVariant`, носитель — origin-код из `MobOrigins` |
+| Волна и события | Не меняются (правило 19); умения босса берутся с текущей волны |
+| Босс из яйца | Боссбар (`BossSpawnHandler.attachBossBar`), звук `boss_appear`, без записи в `WaveState.bossWave` |
+| Раздатчик | Регистрируется в `commonSetup` (`DispenserBlock.registerBehavior`), расходует яйцо |
+
 ## Нижний мир
 
 `NetherSpawnHandler`: враждебные мобы не спавнятся в Нижнем мире вообще (командные спавны и яйца призыва работают) — Нижний мир источник заражения, а не поле боя.
@@ -52,5 +64,6 @@ flowchart TD
 ## См. также
 
 - [Пакет mob](Dev-Package-Mob)
+- [Креатив и вкладка мода](About-Creative-Tab) — спавн яйцом для игроков
 - [ИИ зомби](Dev-System-Zombie-AI) — умения после спавна
 - [Производительность внешнего вида](Dev-Model-Performance) — замер на 100 зомби
