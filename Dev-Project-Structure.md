@@ -5,19 +5,19 @@
 ```
 outbreak/
 ├── build.gradle            сборка (ModDevGradle), run-конфигурации
-├── gradle.properties       версии: minecraft 1.21.1, neo 21.1.268, mod_version 1.2.1
+├── gradle.properties       версии: minecraft 1.21.1, neo 21.1.268, mod_version 1.3.0
 ├── scripts/creative_inventory.py  сверка кода, ресурсов и каталога вкладки
-├── scripts/textures/       генераторы PNG предметов (infected_meat, infected_egg)
+├── scripts/texture_swap.py        замена текстур 1.3.0 (inventory, check-files, preview, provenance, sheet, confirm, apply, verify)
 ├── settings.gradle
 ├── gradlew, gradle/        Gradle wrapper
 ├── src/main/               исходники мода
 │   ├── java/com/skadiproject/outbreak/   весь код (+ entity/)
 │   ├── resources/          assets/ и data/ (см. data-files-reference)
 │   └── templates/          neoforge.mods.toml с подстановками
-├── src/test/java/java/     юнит-тесты (JUnit 5)
+├── src/test/java/          юнит-тесты (JUnit 5, 36 тестов, включая ResourceTextureTest)
 ├── run/                    рабочая папка запусков: миры, config/, logs/
-├── docs/                   эта wiki-документация
-├── scripts/                docs_check.py, progress.py — служебные скрипты
+├── docs/                   документация: wiki/, _meta/ (служебное), textures/ (рабочие документы замены текстур 1.3.0)
+├── scripts/                docs_check.py, progress.py — служебные скрипты; генераторы внешнего вида и их тесты (test_*.py)
 ├── checks/                 чек-листы ручных проверок (CHECK-*.md)
 ├── reports/                отчёты о проблемах (BUG-*/)
 ├── PLAN.md                 требования к моду (источник замысла)
@@ -29,6 +29,7 @@ outbreak/
 ├── README.md               витрина проекта
 ├── ENV.md                  настройка окружения разработки
 ├── CHANGELOG.md            изменения по версиям
+├── PERF.md                 замер производительности релиза 1.3.0 (вес текстур)
 └── LICENSE                 MIT
 ```
 

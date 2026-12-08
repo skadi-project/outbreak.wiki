@@ -28,7 +28,7 @@
 
 До 10-х суток мод почти не мешает игре: заражённые появляются только через `spawnChance` (можно отключить `spawnInfected = false`). Это время готовиться — см. [первые дни](Player-First-Days).
 
-![Интерфейс волны](images/hud-wave.png)
+![Интерфейс волны](images/ui/hud-wave.png)
 
 ## Безумие
 
@@ -40,7 +40,7 @@
 
 `forcedMadness = true` включает Безумие принудительно; `/outbreak madness on|off` — в игре.
 
-![Интерфейс волны при безумии](images/hud-madness.png)
+![Интерфейс волны при безумии](images/ui/hud-madness.png)
 
 ## Почему нельзя пропустить ночь
 

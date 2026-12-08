@@ -16,10 +16,10 @@
 ```bash
 ./gradlew build          # компиляция + jar в build/libs/
 ./gradlew test           # юнит-тесты (JUnit 5)
-./gradlew runGameTestServer  # 206 GameTest, сервер без экрана
+./gradlew runGameTestServer  # 280 GameTest, сервер без экрана
 ```
 
-Готовый jar: `build/libs/outbreak-1.2.1.jar`.
+Готовый jar: `build/libs/outbreak-1.3.0.jar`.
 
 ## Запуск в игре
 
