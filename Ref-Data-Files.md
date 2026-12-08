@@ -37,6 +37,13 @@
 | `models/item/*.json`, `models/block/supply_crate.json` | Модели предметов и блока (геометрия зомби ванильная, своих моделей нет) | JSON |
 | `blockstates/supply_crate.json` | Blockstate ящика | JSON |
 
+## Файлы данных 1.2.1
+
+| Путь | Назначение |
+|---|---|
+| `data/outbreak/damage_type/infection.json` | Тип урона `outbreak:infection`: `message_id` = `outbreak.infection`, `scaling` = `always`, `exhaustion` = 0 |
+| `data/minecraft/tags/damage_type/bypasses_armor.json` | Дополняет ванильный тег: `outbreak:infection` обходит броню, но **не** неуязвимость |
+
 ## См. также
 
 - [Ключи локализации](Ref-Lang-Keys) — полный список ключей перевода

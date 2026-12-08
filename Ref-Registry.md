@@ -89,6 +89,10 @@
 
 Порядок круга боссов: `patient_zero` → `colossus` → `hive_queen` → `executioner` → `necromancer` (`BossSpawnHandler.BOSS_CYCLE`). Поля без значения в JSON наследуют ванильного зомби (20 HP, скорость 0.23).
 
+## Реестры 1.2.1
+
+Новых предметов, блоков и сущностей в 1.2.1 нет. Добавлены только тип урона (`data/outbreak/damage_type/infection.json`) и тег обхода брони — они живут в реестре `minecraft:damage_type`, а не в `DeferredRegister`.
+
 ## См. также
 
 - [Зомби](About-Zombies) — описание видов для игроков

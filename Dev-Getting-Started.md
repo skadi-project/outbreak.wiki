@@ -19,7 +19,7 @@
 ./gradlew runGameTestServer  # 206 GameTest, сервер без экрана
 ```
 
-Готовый jar: `build/libs/outbreak-1.2.0.jar`.
+Готовый jar: `build/libs/outbreak-1.2.1.jar`.
 
 ## Запуск в игре
 

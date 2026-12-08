@@ -57,3 +57,13 @@ Attachment сериализуется (переживает перезапуск
 - `src/main/java/com/skadiproject/outbreak/PlayerDebuffHandler.java`: дебаффы
 - `src/main/java/com/skadiproject/outbreak/AntidoteHandler.java`: антидот
 - `src/main/java/com/skadiproject/outbreak/RemoteVillageInfection.java`: деревни
+
+## Защита игрока (1.2.1)
+
+| Класс | Роль |
+|---|---|
+| `PlayerProtection` | `canModHurt(player)` — Творческий и Наблюдатель неуязвимы для мода; `infectionSource(level)` даёт урон `outbreak:infection`; `isInfectionDamage(source)` различает смерть от заражения для зомби-двойника |
+| `HealthHazard` | `isFatalDebuff(effect)` — добить может только «кровотечение» (`WITHER`); яд не тикает при здоровье ≤ 1 |
+| `CarrierGrammar` | род названий яиц-носителей (`Заражённая корова`) |
+
+`PlayerInfectionHandler.resolveStageEnd(data, canHurt)` — чистая функция шага стадий: `NONE` / `DIED` / `PROTECTED`. В защищённом режиме третья стадия **сохраняется** (таймер в нуле), а не сбрасывается, как было в 1.2.0; при смене режима на Выживание заражение продолжается и убивает.
