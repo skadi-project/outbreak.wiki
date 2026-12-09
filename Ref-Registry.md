@@ -23,7 +23,7 @@
 | `outbreak:pills` | MedicalItem | Таблетки | Снимают Тошноту, Голод и Слепоту |
 | `outbreak:medkit` | MedicalItem | Аптечка | Снимает все дебаффы, лечит `medkitHealAmount` |
 | `outbreak:empty_syringe` | MedicalItem | Пустой шприц | Ингредиент антидота |
-| `outbreak:antidote_syringe` | MedicalItem | Шприц с антидотом | Лечение заражения с шансом по стадии |
+| `outbreak:antidote_syringe` | MedicalItem | Шприц с антидотом | Лечение заражения с шансом по стадии; с 1.3.1 — запуск лечения заражённых мобов и зомби-жителей |
 | `outbreak:antiseptic` | AntisepticItem | Антисептик | Очищает заражённое мясо, 4 применения |
 | `outbreak:boss_serum` | MedicalItem (EPIC) | Редкая сыворотка | Трофей боссов, гарантированное лечение |
 | `outbreak:infected_zombie_egg` | InfectedZombieEggItem | Яйцо призыва (вкладке соответствует 35 стеков) | Призыв зомби мода: вид или носитель в компоненте `outbreak:zombie_spawn`; только Креатив ([Креатив и вкладка мода](About-Creative-Tab)) |
@@ -33,6 +33,8 @@
 | ID | Тип реестра | Где используется |
 |---|---|---|
 | `outbreak:infection_data` | AttachmentType (данные игрока) | Стадия, таймеры, дебаффы, счётчик Нижнего мира (`InfectionData`) |
+| `outbreak:infection_immunity` | AttachmentType (Boolean, сериализуемый) | Признак иммунитета к заражению: выдаётся лечением антидотом, блокирует все пути заражения; отсутствие признака = «не иммунен» (`InfectionImmunity`) |
+| `outbreak:zombie_villager_cure` | AttachmentType (Integer, сериализуемый) | Оставшиеся тики лечения зомби-жителя антидотом; 0 — не лечится (`ZombieVillagerCure`) |
 | `outbreak:medical_loot` | сериализатор GlobalLootModifier | Лекарства в сундуках структур (`MedicalLootModifier`) |
 | `outbreak:nether_loot` | сериализатор GlobalLootModifier | Стержни ифрита в крепостях (`NetherLootModifier`) |
 | `outbreak:outbreak` | CreativeModeTab | Вкладка Креатива мода: все предметы и яйца призыва (`CreativeTabContent`) |

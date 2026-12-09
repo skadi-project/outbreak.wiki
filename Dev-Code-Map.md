@@ -95,7 +95,9 @@
 | `PlayerInfectionHandler` | Заражение, прогресс стадий | [infection](Dev-Package-Infection) |
 | `InfectionData` | Attachment: стадия, таймеры, дебаффы, счётчик Нижнего мира | [infection](Dev-Package-Infection) |
 | `PlayerDebuffHandler` | Дебаффы по волнам | [infection](Dev-Package-Infection) |
-| `AntidoteHandler` | Шансы антидота | [infection](Dev-Package-Infection) |
+| `AntidoteHandler` | Шансы антидота; 1.3.1 — лечение заражённых мобов и зомби-жителей (`cureInfectedZombie`, `cureZombieVillager`, `tryCureMob`) | [infection](Dev-Package-Infection) |
+| `InfectionImmunity` | 1.3.1 — признак иммунитета к заражению (attachment `outbreak:infection_immunity`) | [infection](Dev-Package-Infection) |
+| `ZombieVillagerCure` | 1.3.1 — таймер лечения зомби-жителя (attachment `outbreak:zombie_villager_cure`, тик в `EntityTickEvent.Post`) | [infection](Dev-Package-Infection) |
 | `InfectionSymptomsHandler` | Клиентские симптомы (клиент) | [client](Dev-Package-Client) |
 | `RemoteVillageInfection` | Заражение деревень в чанках | [world](Dev-Package-World) |
 
@@ -105,9 +107,10 @@
 |---|---|---|
 | `MedicalItem` | Базовый предмет лечения | [item](Dev-Package-Item) |
 | `MedicalItemEffects` | Эффекты применения | [item](Dev-Package-Item) |
-| `AntisepticItem` | Антисептик (4 применения) | [item](Dev-Package-Item) |
+| `AntisepticItem` | Антисептик (4 применения; 1.3.1 — остаток в рецепте кожи с прочностью −1) | [item](Dev-Package-Item) |
 | `MedicalInterruptHandler` | Прерывание применения | [item](Dev-Package-Item) |
 | `MedicalLootModifier` / `NetherLootModifier` | Глобальные модификаторы лута | [item](Dev-Package-Item) |
+| `InfectedDrops` | 1.3.1 — дроп материалов носителей и гнилой плоти с заражённых животных | [item](Dev-Package-Item) |
 
 ## События мира
 
@@ -147,7 +150,7 @@
 
 | Класс / скрипт | Роль | Страница |
 |---|---|---|
-| 41 класс `*GameTest` | 280 методов игровых тестов (вкладка: `CreativeTabGameTest`, `CreativeBehaviorGameTest`; яйца: `ZombieEggGameTest`, `EggErrorGameTest`) | [testing](Dev-Testing) |
+| 48 классов `*GameTest` | 313 методов игровых тестов (1.3.1: +`InfectedDropsGameTest`, `AntidoteCureGameTest`, `InfectionImmunityGameTest`, `ImmunityCommandGameTest`, `LeatherRecipeGameTest` и др.; вкладка: `CreativeTabGameTest`; яйца: `ZombieEggGameTest`, `EggErrorGameTest`) | [testing](Dev-Testing) |
 | `ResourceTextureTest` | Юнит-тест JUnit 5: ресурсы 1.3.0 — границы PNG, отсутствие заполнителя, `.mcmeta`, отражение текстур в `docs/textures/MAPPING.md` | [testing](Dev-Testing) |
 | `scripts/texture_swap.py` | Замена текстур релиза 1.3.0: `inventory`, `check-files`, `preview`, `provenance`, `sheet`, `confirm`, `apply`, `verify` | [структура проекта](Dev-Project-Structure) |
 

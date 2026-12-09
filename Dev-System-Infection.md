@@ -39,6 +39,17 @@
 | Аптечка | все дебаффы + `medkitHealAmount` (6.0 = 3 сердца) |
 | Редкая сыворотка | гарантированная очистка любой стадии |
 
+### Лечение мобов антидотом (1.3.1)
+
+Вход — `MedicalItem.interactLivingEntity` → `AntidoteHandler.tryCureMob` (гейт `cure.infectedMobs`):
+
+1. **Запуск** (`InfectedZombie.startCure` / `ZombieVillagerCure.start`): случайная длительность `cure.minSeconds..maxSeconds` (×20 в тиках), моб получает Силу и `setPersistenceRequired`, шприц расходуется. Повторный шприц по лечимому — без расхода.
+2. **Таймер**: `InfectedZombie` тикает сам (`CureTicks` в NBT), зомби-житель — в `ZombieVillagerCure.onEntityTickPost` (`EntityTickEvent.Post`, attachment `outbreak:zombie_villager_cure`). Оба переживают перезапуск мира.
+3. **Завершение** (`AntidoteHandler.cureInfectedZombie` / `cureZombieVillager`): создаётся моб оригинального типа (`MobOrigins.typeFor`), переносится позиция/здоровье (`cure.healthFraction`, кап максимумом моба), снаряжение выпадает (`dropCarriedItems`), **иммунитет выдаётся до `addFreshEntity`** (иначе `onEntityJoin` съедает вылеченного на волне ≥ 2), затем звук `ZOMBIE_VILLAGER_CURE` и частицы `HAPPY_VILLAGER`.
+4. Отказ: боссы, зомби-двойники и неизвестные origin — предмет не расходуется.
+
+Иммунитет (`InfectionImmunity`, attachment `outbreak:infection_immunity`) проверяется во всех путях заражения: `MobReplacementHandler.onEntityJoin` (спавн/загрузка), `ExistingMobReplacer` (старт волны), `MobReplacementHandler.forceInfect` (рейды). Снимается смертью (attachment живёт с сущностью) или `/outbreak immunity clear`.
+
 ## Превращение и смерть
 
 После 3-й стадии игрок погибает (`onLivingDeath` — виртуальная передача заражения окружающим). Данные без `copyOnDeath`: возрождение — здоровым (PLAN.md раздел 6).
@@ -53,6 +64,8 @@
 - `src/main/java/com/skadiproject/outbreak/PlayerInfectionHandler.java`
 - `src/main/java/com/skadiproject/outbreak/PlayerDebuffHandler.java`
 - `src/main/java/com/skadiproject/outbreak/AntidoteHandler.java`
+- `src/main/java/com/skadiproject/outbreak/InfectionImmunity.java`
+- `src/main/java/com/skadiproject/outbreak/ZombieVillagerCure.java`
 - `src/main/java/com/skadiproject/outbreak/InfectionSyncPacket.java`
 
 ## См. также
