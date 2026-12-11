@@ -1,6 +1,6 @@
 # Ключи локализации
 
-Собрано из `assets/outbreak/lang/ru_ru.json` и `en_us.json` (64 ключа каждый; 19 из них — названия видов в шаблоне `<вид>` ниже). `%s` — подстановки значений.
+Собрано из `assets/outbreak/lang/ru_ru.json` и `en_us.json` (74 ключа каждый; 19 из них — названия видов в шаблоне `<вид>` ниже). `%s` — подстановки значений.
 
 ## Таблица
 
@@ -56,7 +56,7 @@
 - Ключи `entity.outbreak.infected_zombie.<вид>` (19 шт.) введены в 1.2 для названий яиц призыва (решение 20); в `en_us`/`ru_ru` нет ключей для двойника игрока и носителя-жителя — их имена в UI яиц не используются. В 1.3.1 новых ключей не добавлялось: сообщения команд `/outbreak immunity` и логи пишутся строками в коде, не переводами.
 - Шаблоны яиц: обычный — `item.outbreak.infected_zombie_egg` (подставляется вид), носитель — `.carrier` (подставляется ванильное имя оригинала из `entity.minecraft.<originId>`; без перевода — читаемое имя из идентификатора через `Component.translatableWithFallback`).
 
-## Ключи 1.2.1
+## Ключи
 
 | Ключ | ru_ru | en_us |
 |---|---|---|
@@ -66,6 +66,23 @@
 | `item.outbreak.infected_zombie_egg.carrier_f` | `Яйцо призыва: Заражённая %s` | `Spawn Egg: Infected %s` |
 
 Ключ `carrier_f` выбирается для носителей женского рода: корова, овца, курица, свинья, лошадь (`CarrierGrammar`).
+
+## Ключи (части тела)
+
+| Ключ | ru_ru | en_us |
+|---|---|---|
+| `item.outbreak.splint` | Шина | Splint |
+| `item.outbreak.splint.desc` | Фиксирует сломанную руку или ногу | Fixes a broken arm or leg |
+| `outbreak.limb.head_warning` | Голова тяжело ранена — следующий удар в голову может стать смертельным! | Your head is badly injured — the next hit to the head can be fatal! |
+| `outbreak.limb.splint_not_needed` | Нет сломанных руки или ноги — шина не нужна | No broken arm or leg — the splint is not needed |
+| `outbreak.limb.head_trauma.title` | ЧЕРЕПНО-МОЗГОВАЯ ТРАВМА | FATAL HEAD TRAUMA |
+| `outbreak.limb.head_trauma.subtitle` | `%1$s получил смертельный удар в голову` | `%1$s suffered a lethal blow to the head` |
+| `death.attack.outbreak.head_trauma` | `%1$s погиб от черепно-мозговой травмы` | `%1$s died of a fatal head trauma` |
+| `death.attack.outbreak.head_trauma.player` | `%1$s получил смертельную черепно-мозговую травму по вине %2$s` | `%1$s suffered a lethal head trauma because of %2$s` |
+| `death.attack.outbreak.bleeding` | `%1$s истёк кровью` | `%1$s bled out` |
+| `death.attack.outbreak.bleeding.player` | `%1$s истёк кровью по вине %2$s` | `%1$s was bled out by %2$s` |
+
+Заметки: вывод команд `/outbreak limbs` пишется строками в коде (как у `immunity`), не переводами. Титр при смерти от головы виден и в одиночной игре, и на сервере (`connection.send`).
 
 ## См. также
 

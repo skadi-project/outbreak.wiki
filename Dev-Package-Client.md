@@ -21,28 +21,31 @@
 | `ZombieEmpoweredLayer` | Слой усиленного облика босса второго круга | `render` |
 | `ZombieRotLayer` | Слой «гниль» у двойника игрока (`double_rot.png`) | `render` |
 | `ClientPerfHandler` | Клиентская команда `/outbreak perf`: замер времени кадра, переключение `customModels` | `onRegisterCommands`, `onClientTick` |
+| `LimbHUDState` | Копия прочностей частей с сервера (`LimbSyncPacket` → `accept`), вспышка урона | `accept`, `isFlashing` |
+| `LimbHUD` | Силуэт частей 4×8: цвета по доле, мигание кровотечения, белая рамка урона | `onRenderGuiPost` |
 | `PerfVerdict` | Оценка двух замеров кадра и сравнение с `maxFpsDropPercent` (клиентских зависимостей нет, проверяется серверным тестом) | `evaluate` |
 
 ## Как это работает
 
 ```mermaid
 flowchart LR
-    S[Сервер] -- wave_sync/zombie_sync/infection_sync/event_sync --> C[Клиентские состояния]
+    S[Сервер] -- wave_sync/zombie_sync/infection_sync/event_sync/limb_sync --> C[Клиентские состояния]
     C --> H[WaveHUD: RenderGuiEvent.Post]
     C --> I[InfectionSymptomsHandler: ClientTick + GUI]
+    C --> L[LimbHUD: RenderGuiEvent.Post]
     C --> E[EventClientHandler: туман и небо]
     E --> F[ViewportEvent.ComputeFogColor]
 ```
 
-Симптомы: интервалы сердцебиения `HEARTBEAT_INTERVALS[stage]` — короче с каждой стадией; звук — событие мода `outbreak:heartbeat` (звучание в `sounds.json`).
+Симптомы: интервалы сердцебиения `HEARTBEAT_INTERVALS[stage]` — короче с каждой стадией; звук — событие мода `outbreak:heartbeat` (звучание в `sounds.json`). Силуэт частей: сетка 4×8 «пикселей», `fill` без текстур; HUD не рисуется до первого пакета (`LimbHUDState.isReceived`).
 
 ## Данные
 
-`EventClientState` — клиентская копия активных событий; `WaveHUDPacketHandler` хранит волну/день/лимит.
+`EventClientState` — клиентская копия активных событий; `WaveHUDPacketHandler` хранит волну/день/лимит; `LimbHUDState` — копию прочностей частей и `lastDamageTick` (вспышка).
 
 ## Конфиг
 
-Клиентский (`ClientConfig`): `hudEnabled`, `hudX`, `hudY`, `hudScale`, `hudShowCap`, `heartbeatEnabled`, `screenEffectsEnabled`, `symptomsBadgeEnabled`, `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`.
+Клиентский (`ClientConfig`): `hudEnabled`, `hudX`, `hudY`, `hudScale`, `hudShowCap`, `heartbeatEnabled`, `screenEffectsEnabled`, `symptomsBadgeEnabled`, `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`, `limbHudEnabled`, `limbHudX`, `limbHudY`, `limbHudScale`.
 
 Внешний вид:
 - `customModels=false` — рендерер отдаёт текстуру 1.0; слои проверяют ту же настройку и не рисуются.
@@ -73,4 +76,5 @@ flowchart LR
 - `src/main/java/com/skadiproject/outbreak/InfectedZombieClient.java`, `InfectedZombieRenderer.java`, `InfectedZombieVillagerRenderer.java`
 - `src/main/java/com/skadiproject/outbreak/ZombieGlowLayer.java`, `ZombieEmpoweredLayer.java`, `ZombieRotLayer.java`
 - `src/main/java/com/skadiproject/outbreak/ClientPerfHandler.java`
+- `src/main/java/com/skadiproject/outbreak/LimbHUD.java`, `LimbHUDState.java` — HUD частей тела (1.4)
 - `src/main/java/com/skadiproject/outbreak/TextureRegistry.java`, `TextureFallback.java` — данные, но используются клиентом

@@ -1,12 +1,12 @@
 # Серверный конфиг по разделам
 
-Практические пояснения к общему конфигу `config/outbreak-common.toml` (`Config.java`). Полные таблицы всех 138 ключей — [Справочник конфига](Ref-Config).
+Практические пояснения к общему конфигу `config/outbreak-common.toml` (`Config.java`). Полные таблицы всех 197 ключей — [Справочник конфига](Ref-Config).
 
 ## Спавн и лимиты зомби
 
 Ключи `spawnInfected`, `spawnChance`, `maxZombiesPerPlayer`, `maxZombiesPerWorld`, `replaceHostileMobs`, `infectVillagers`, `infectAnimals`, `removedBosses` — управляют тем, кто и сколько появляется. `spawnChance` — вероятность естественного спавна заражённого в процентах; `replaceHostileMobs` заменяет ванильных враждебных мобов Верхнего мира заражёнными с 1-й волны. Список `removedBosses` удаляет из мира и блокирует спавн указанных сущностей (по умолчанию дракон и Иссушитель).
 
-### Лимиты без верхних границ (1.2.1)
+### Лимиты без верхних границ
 
 В релизе 1.2.1 у лимитов **нет верхних границ**: значение можно ставить любым (технический предел — тип `int`). Вместо предела мод предупреждает.
 
@@ -44,11 +44,25 @@
 
 `useTimeBandageSeconds`, `useTimePillsSeconds`, `useTimeMedkitSeconds`, `useTimeAntidoteSeconds` — время применения; `interruptUseOnDamage`/`interruptUseOnMovement` — прерывание применения; `medkitHealAmount` — лечение аптечки (в полусердцах); `chestMedicalLootChance` — шанс лекарств в сундуках структур; `infectedMeatInfectionChance` — риск мяса.
 
-## Лечение мобов и иммунитет (1.3.1)
+## Части тела
+
+Секция `[limb]` — вся система локального урона по шести частям ([что это для игрока](About-Limbs), [устройство](Dev-System-Limbs)):
+
+- `limb.enabled` — мастер-выключатель (при `false` эффекты и модификаторы снимаются);
+- `limb.maxHpHead/Torso/Arm/Leg` (60/60/30/30) — прочности; `limb.injuredThreshold` (0.5) — порог «ранена»;
+- `limb.transferFactor` (1.0) — доля входящего урона, уходящая в часть; `limb.fallMinDamage` (3.0) — порог урона падения для ног;
+- `limb.headBreakFatal` (true) — мгновенная смерть при обнулении головы; `limb.resetOnDeath` (true) — сброс частей при смерти;
+- кровотечение: `limb.bleedIntervalSeconds` (30) / `limb.bleedDamage` (1.0);
+- лечение: `limb.splintRestore` (0.5) / `limb.splintUseSeconds` (5) — шина; `limb.medkitHeal` (0.5) — аптечка; `limb.naturalRegenPerMinute` (2.0) — естественная регенерация;
+- голова: `limb.headNauseaSeconds` (10) / `limb.blindFlashSeconds` (3); `limb.tickInterval` (10) — частота серверного пересчёта.
+
+Пример «хардкорные конечности»: `limb.transferFactor = 1.5`, `limb.maxHpHead = 40`, `limb.bleedDamage = 2.0`. Пример «мягкий режим»: `limb.headBreakFatal = false`, `limb.naturalRegenPerMinute = 6.0` (переломы всё равно требуют шину).
+
+## Лечение мобов и иммунитет
 
 `cure.infectedMobs` — разрешить лечение заражённых мобов антидотом; `cure.immunity` — выдача иммунитета вылеченным (и вылеченным зомби-жителям); `cure.minSeconds`/`cure.maxSeconds` — границы случайной длительности конвертации (120–300 с, `max < min` прижимается к `min`); `cure.healthFraction` — доля максимума здоровья зомби, переносимая вылеченному мобу. Команда `/outbreak immunity` показывает и снимает признак.
 
-## Дроп носителей и лут данжей (1.3.1)
+## Дроп носителей и лут данжей
 
 `drops.enabled` — общий выключатель дропа носителей; `drops.extraChance` — шанс материала оригинала (нити, шерсть, кожа, лапка, перо); `drops.rottenFleshChance/Min/Max` — гнилая плоть с заражённых животных; `drops.stringCount`, `drops.woolCount`, `drops.leatherCount`, `drops.rabbitFootCount`, `drops.featherCount` — числа (для шерсти и кожи диапазон `count..count+1`). `loot.infectedMeatWeight`/`loot.bossSerumWeight` — эталонные веса записей в статичной JSON-таблице `medical_loot` (сверяются тестом; сама таблица меняется только датапаком).
 

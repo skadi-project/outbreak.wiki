@@ -10,8 +10,8 @@
 
 | Класс | Роль | Важные члены |
 |---|---|---|
-| `Config` | 138 ключей геймплея | `SPEC`, статические `*Value`-поля |
-| `ClientConfig` | 12 ключей HUD, симптомов и внешнего вида | `SPEC` |
+| `Config` | 181 ключ геймплея (1.4: +секция `[limb]`, 19 ключей) | `SPEC`, статические `*Value`-поля |
+| `ClientConfig` | 16 ключей HUD, симптомов, внешнего вида и силуэта частей | `SPEC` |
 
 ## Как это работает
 
@@ -41,7 +41,7 @@
 - `src/main/java/com/skadiproject/outbreak/Config.java`
 - `src/main/java/com/skadiproject/outbreak/ClientConfig.java`
 
-## Лимиты (1.2.1)
+## Лимиты
 
 Девять ключей добавлены в `Config.java` (без верхних границ, `0` = без лимита):
 

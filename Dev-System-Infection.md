@@ -29,17 +29,19 @@
 
 Ограничение `maxDebuffs` (5); Слепота/Тошнота — длительность из конфига, остальное — до лечения. `DebuffEntry(effectId, amplifier, durationTicks)` хранится в `InfectionData`.
 
+> **Заметка (1.4).** Дебаффы частей тела — **не** этот трек: `LimbEffectHandler` применяет их напрямую (`MobEffectInstance`/атрибут-модификаторы), ничего не пишет в `InfectionData` и не занимает `maxDebuffs`. Система частей описана отдельно: [Система частей тела](Dev-System-Limbs).
+
 ## Лечение
 
 | Предмет | Эффект |
 |---|---|
 | Шприц с антидотом | шанс `cureChanceStage1/2/3` (100/75/50%); можно на другого игрока |
-| Бинт | снимает один лёгкий дебафф + Иссушение |
+| Бинт | снимает один лёгкий дебафф + Иссушение; с 1.4 останавливает кровотечение торса (`LimbsMedicalEffects.bandageStopBleeding`) |
 | Таблетки | снимают Тошноту, Голод, Слепоту |
-| Аптечка | все дебаффы + `medkitHealAmount` (6.0 = 3 сердца) |
+| Аптечка | все дебаффы + `medkitHealAmount` (6.0 = 3 сердца); с 1.4 восстанавливает части тела (`LimbsMedicalEffects.medkitHealLimbs`) |
 | Редкая сыворотка | гарантированная очистка любой стадии |
 
-### Лечение мобов антидотом (1.3.1)
+### Лечение мобов антидотом 
 
 Вход — `MedicalItem.interactLivingEntity` → `AntidoteHandler.tryCureMob` (гейт `cure.infectedMobs`):
 
@@ -52,11 +54,11 @@
 
 ## Превращение и смерть
 
-После 3-й стадии игрок погибает (`onLivingDeath` — виртуальная передача заражения окружающим). Данные без `copyOnDeath`: возрождение — здоровым (PLAN.md раздел 6).
+После 3-й стадии игрок погибает (`onLivingDeath` — виртуальная передача заражения окружающим). Данные без `copyOnDeath`: возрождение — здоровым (PLAN.md раздел 6). С 1.4 `onLivingDeath` дополнительно сбрасывает части тела (`limb.resetOnDeath`, до ветки заражения) и снимает их модификаторы (`LimbEffectHandler.clearModifiers`).
 
 ## Шины и потоки
 
-Всё на серверной шине; на клиент — только `infection_sync` (номер стадии), который двигает `InfectionSymptomsHandler` (сердцебиение, затемнение). `infectionDisplay`, `infectionDecay`, `maxInfection` — базовые ключи ранних этапов.
+Всё на серверной шине; на клиент — только `infection_sync` (номер стадии), который двигает `InfectionSymptomsHandler` (сердцебиение, затемнение). `infectionDisplay`, `infectionDecay`, `maxInfection` — базовые ключи ранних этапов. Удары зомби с 1.4 обрабатываются в двух независимых подписках на урон: `LivingDamageEvent.Pre` (заражение, эта система) и `LivingDamageEvent.Post` (`LimbDamageHandler` — части тела, порядок не важен, слои не пересекаются).
 
 ## Исходники
 
@@ -71,4 +73,5 @@
 ## См. также
 
 - [Пакет infection](Dev-Package-Infection) — для игроков
+- [Система частей тела](Dev-System-Limbs) — параллельный слой урона 1.4
 - [Лечение](Player-Healing-Guide)

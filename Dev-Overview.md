@@ -16,11 +16,12 @@
 
 - Пакет кода один: `com.skadiproject.outbreak` (+ `entity`).
 - Minecraft 1.21.1, NeoForge 21.1.268, Java 21.
-- Тесты: 313 методов `@GameTest` в 48 классах `*GameTest`, 36 юнит-тестов JUnit в `src/test` плюс модульные тесты скриптов в `scripts/test_*.py`.
+- Тесты: 381 метод `@GameTest` в 55 классах `*GameTest`, 36 юнит-тестов JUnit в `src/test` плюс модульные тесты скриптов в `scripts/test_*.py`.
 - Версия 1.1.0: у каждого зомби своя текстура (39 PNG), геометрия ванильная.
 - Версия 1.2.0: вкладка Креатива «Outbreak» и 35 яиц призыва (`CreativeTabContent`, `ZombieEggCatalog`, `ZombieSpawn`).
 - Версия 1.2.1: защита Креатива и Наблюдателя (`PlayerProtection`, тип `outbreak:infection`), сброс статики по мирам (`OutbreakStateReset`), лимиты без границ и контроллер плотности (`ZombieLimits`, `ZombieDensityController`), перелив сыворотки, род названий яиц (`CarrierGrammar`).
 - Версия 1.3.0: авторские текстуры предметов — 8 предметов, слои яйца призыва и иконка вкладки (замена через `scripts/texture_swap.py`, проверка `ResourceTextureTest`).
+- Версия 1.4.0: система частей тела — `Limb`, `LimbData` (attachment `limb_data`), `LimbDamageHandler`, `LimbEffectHandler`, `LimbsMedicalEffects`, `LimbSyncPacket`, `LimbHUD`; шина `outbreak:splint`, типы урона `head_trauma`/`bleeding` (см. [систему частей](Dev-System-Limbs)).
 - Логический исходник: `src/main/java/com/skadiproject/outbreak/` — все классы в одной папке, страницам пакетов соответствуют тематические группы классов, а не физические папки.
 
 ## См. также
