@@ -46,7 +46,7 @@
 
 | Вид | Способность | Ключи |
 |---|---|---|
-| Брут (brute) | Отбрасывание игрока | `bruteKnockbackStrength` (1.2), `bruteKnockbackUp` (0.5) |
+| Брут (brute) | Отбрасывание игрока | `bruteKnockbackStrength`, `bruteKnockbackUp` (0.5) |
 | Подрывник (bomber) | Взрыв при смерти | `bomberExplosionPower` (3.0) |
 | Броненосец (armadillo) | Броня и сопротивление стрелам | `armadilloArmor` (12), `armadilloToughness` (4), `armadilloProjectileResistance` (50%) |
 | Токсик (toxic) | Облако яда при смерти | `toxicCloudDurationTicks` (200), `toxicCloudRadius` (3.0) |

@@ -4,9 +4,9 @@
 
 ## Шаги
 
-1. Каждое игровое утро `WaveEventSubscriber` вызывает `EventState.onNewDay(world)`.
-2. Уменьшаются таймеры активных событий; закончившиеся — сообщение в чат всем игрокам.
-3. Бросок шанса по каждому неактивному и неконфликтному событию: `min(eventChanceMax, base + eventChancePerWave * (волна − 1))`, base — `event*Base` ключи.
+1. При смене номера суток вперёд `WaveEventSubscriber` вызывает `EventState.onNewDay(world, rollChances)`. Первый тик после запуска и перевод времени назад только запоминают номер суток.
+2. Уменьшаются таймеры активных событий, даже если игроков нет. Завершение вызывает сообщение и обновление флагов через `EventSyncPacket` в Верхнем мире.
+3. Только если в Верхнем мире есть игроки: бросок шанса по каждому неактивному и неконфликтному событию по формуле `min(eventChanceMax, base + eventChancePerWave * (волна − 1))`, где `base` — соответствующий ключ `event*Base`.
 4. При старте `start(world, type)`:
    - `supply_drop` → `SupplyDropHandler.spawnCrate` (точка в радиусе `supplyDropMinRadius..MaxRadius`, до `supplyDropAttempts` попыток);
    - `horde` → `HordeHandler.executeOnStart` (кольцо спавна);
@@ -21,7 +21,7 @@
 
 | Событие | Обработчик | Эффект |
 |---|---|---|
-| `blood_moon` | `BloodMoonHandler` | ×`bloodMoonHealthMult` (1.5) здоровье, ×1.5 урон, ×2 спавн, ×2 толпы, красное небо (клиент) |
+| `blood_moon` | `BloodMoonHandler`, `BloodMoonSkyMixin` | ×`bloodMoonHealthMult` (1.5) здоровье, ×1.5 урон, ×2 спавн, ×2 толпы. Клиентский mixin тонирует результат `ClientLevel.getSkyColor` после ванильной обработки дождя и грозы |
 | `blue_moon` | `BlueMoonHandler` | зомби мирны; урон по зомби провоцирует (`LivingIncomingDamageEvent`) |
 | `horde` | `HordeHandler` | `hordeBaseSize + hordePerWave*(волна−1)` зомби в кольце от `hordeInnerRadius` |
 | `fog` | `EventClientHandler` | густой туман (визуал) |
@@ -31,13 +31,15 @@
 
 `/outbreak event start <type> | stop [type] | list` — типы из `EventState.ALL_TYPES`. Отказ старта при конфликте или если событие уже активно.
 
-## Хранение и привязка к миру (1.2.1)
+## Хранение и привязка к миру
 
 `EventState` — SavedData `outbreak_event_state` (карта «тип → оставшиеся дни»), переживает перезапуск сервера. Формат не менялся: имя данных и ключ `active` (`тип:дни`) те же, миры 1.2.0 читаются без миграции.
 
 `EventState.get(ServerLevel)` всегда обращается к данным **Верхнего мира** — события принадлежат ему одному. Команды `event start|stop|list` из другого измерения отклоняются с пояснением.
 
-`OutbreakStateReset` сбрасывает статические кэши на `ServerStartedEvent` и `ServerStoppedEvent`: `WaveEventSubscriber.lastDay`, `HordeHandler.executedDay`, `BloodMoonHandler.lastCheckTick/announcedNight`, `BlueMoonHandler`, `NightCrowdHandler`, `SupplyDropHandler`, `BossSpawnHandler.BOSS_BARS`, `StorageIndex`, `RemoteVillageInfection`, `ZombieCapHandler`, `VariantAbilities`, `ZombieDensityController`, `TextureFallback`. Без этого ключи суток и ночей прошлого мира совпадали с новым, и события «не срабатывали».
+`OutbreakStateReset` сбрасывает статические кэши на `ServerStartedEvent` и `ServerStoppedEvent`, в том числе `WaveEventSubscriber.DayTracker`. После старта он восстанавливает отметки объявлений активных лун, чтобы не воспроизводить титр и звук старта заново в уже начавшиеся сутки Голубой луны или ночь Кровавой.
+
+При входе `Outbreak` отправляет только входящему `EventSyncPacket` и, в Верхнем мире, текст из `EventState.activeNotices()` с названием события и оставшимися сутками. При смене измерения пакет отправляется повторно, вне Верхнего мира все три флага выключены. Эти пути не вызывают `start` и не меняют таймеры.
 
 На клиенте `EventClientState.clear()` вызывается на `ClientPlayerNetworkEvent.LoggingOut` и `LoggingIn` — иначе небо и туман прошлого мира оставались на экране. Рассылка `EventSyncPacket` идёт по измерению (`sendToPlayersInDimension`), а не всем игрокам сервера.
 
@@ -55,6 +57,8 @@
 - `src/main/java/com/skadiproject/outbreak/SupplyDropHandler.java` и `SupplyCrate*`
 - `src/main/java/com/skadiproject/outbreak/BloodMoonHandler.java`, `BlueMoonHandler.java`, `HordeHandler.java`
 - `src/main/java/com/skadiproject/outbreak/EventSyncPacket.java`, `EventClientHandler.java`
+- `src/main/java/com/skadiproject/outbreak/WaveEventSubscriber.java` — отслеживание смены суток
+- `src/main/java/com/skadiproject/outbreak/mixin/client/BloodMoonSkyMixin.java` — тонировка неба после расчёта погоды
 
 ## См. также
 
