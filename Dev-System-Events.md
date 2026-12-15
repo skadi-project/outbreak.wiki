@@ -10,7 +10,8 @@
 4. При старте `start(world, type)`:
    - `supply_drop` → `SupplyDropHandler.spawnCrate` (точка в радиусе `supplyDropMinRadius..MaxRadius`, до `supplyDropAttempts` попыток);
    - `horde` → `HordeHandler.executeOnStart` (кольцо спавна);
-   - `blood_moon`/`blue_moon` → немедленный анонс (title + звук).
+   - `blood_moon`/`blue_moon` → один анонс на старт события (title + звук) через `announceOnStart`; ночной тик, смена суток, вторая ночь активного события, повторный запуск и рестарт/переподключение не дублируют анонс (S60.1);
+   - `supply_drop` → `SupplyDropHandler.spawnCrate` (точка в радиусе `supplyDropMinRadius..MaxRadius`, до `supplyDropAttempts` попыток); толпа к ящику — только первое открытие (`onCrateOpened`, putIfAbsent: повторное открытие и переустановка ящика не дублируют очередь; интервал `supplyCrowdTimerMinutes`, лимит `supplyCrowdCount` и бюджеты мира/игрока; выпуск помечается NBT-флагом ящика — перезагрузка чанка не повторяет толпу) (S60.2);
 5. Сообщение всем игрокам и `EventSyncPacket.sendToAll` (клиентские эффекты: туман, небо).
 
 ## Конфликты и длительность
