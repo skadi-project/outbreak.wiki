@@ -70,7 +70,7 @@
 | `item.outbreak.infected_zombie_egg.carrier` | `Яйцо призыва: Заражённый %s` | `Spawn Egg: Infected %s` |
 | `item.outbreak.infected_zombie_egg.carrier_f` | `Яйцо призыва: Заражённая %s` | `Spawn Egg: Infected %s` |
 
-Ключ `carrier_f` выбирается для носителей женского рода: корова, овца, курица, свинья, лошадь (`CarrierGrammar`).
+Ключ `carrier_f` выбирается для носителей женского рода: корова, овца, курица, свинья, лошадь, пчела, панда, лиса, коза, лама (`CarrierGrammar.isFeminine`, 10 id; S76.2 имена 5 яиц «Заражённая» для bee/panda/fox/goat/llama).
 
 ## Ключи (части тела)
 
@@ -96,6 +96,23 @@
 |---|---|---|
 | `entity.outbreak.infected_zombie.origin.skeleton` | Заражённый скелет | Infected Skeleton |
 | `entity.outbreak.infected_zombie.origin.creeper` | Заражённый крипер | Infected Creeper |
+| `entity.outbreak.infected_zombie.origin.bee` | Заражённая пчела | Infected bee |
+| `entity.outbreak.infected_zombie.origin.dolphin` | Заражённый дельфин | Infected dolphin |
+| `entity.outbreak.infected_zombie.origin.fox` | Заражённая лиса | Infected fox |
+| `entity.outbreak.infected_zombie.origin.goat` | Заражённая коза | Infected goat |
+| `entity.outbreak.infected_zombie.origin.llama` | Заражённая лама | Infected llama |
+| `entity.outbreak.infected_zombie.origin.panda` | Заражённая панда | Infected panda |
+| `entity.outbreak.infected_zombie.origin.polar_bear` | Заражённый полярный медведь | Infected polar bear |
+| `entity.outbreak.infected_zombie.origin.wolf` | Заражённый волк | Infected wolf |
+| `entity.outbreak.infected_zombie.origin.bee` | Заражённая пчела | Infected bee |
+| `entity.outbreak.infected_zombie.origin.dolphin` | Заражённый дельфин | Infected dolphin |
+| `entity.outbreak.infected_zombie.origin.fox` | Заражённая лиса | Infected fox |
+| `entity.outbreak.infected_zombie.origin.goat` | Заражённая коза | Infected goat |
+| `entity.outbreak.infected_zombie.origin.llama` | Заражённая лама | Infected llama |
+| `entity.outbreak.infected_zombie.origin.panda` | Заражённая панда | Infected panda |
+| `entity.outbreak.infected_zombie.origin.polar_bear` | Заражённый полярный медведь | Infected polar bear |
+| `entity.outbreak.infected_zombie.origin.wolf` | Заражённый волк | Infected wolf |
+
 | `entity.outbreak.infected_zombie.origin.spider` | Заражённый паук | Infected Spider |
 | `entity.outbreak.infected_zombie.origin.enderman` | Заражённый эндермен | Infected Enderman |
 | `entity.outbreak.infected_zombie.origin.witch` | Заражённая ведьма | Infected Witch |

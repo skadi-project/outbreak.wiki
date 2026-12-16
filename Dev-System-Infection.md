@@ -52,7 +52,7 @@
 3. **Завершение** (`AntidoteHandler.cureInfectedZombie` / `cureZombieVillager`): создаётся моб оригинального типа (`MobOrigins.typeFor`), переносится позиция/здоровье (`cure.healthFraction`, кап максимумом моба), снаряжение выпадает (`dropCarriedItems`), **иммунитет выдаётся до `addFreshEntity`** (иначе `onEntityJoin` съедает вылеченного на волне ≥ 2), затем звук `ZOMBIE_VILLAGER_CURE` и частицы `HAPPY_VILLAGER`.
 4. Отказ: боссы, зомби-двойники и неизвестные origin — предмет не расходуется.
 
-Иммунитет (`InfectionImmunity`, attachment `outbreak:infection_immunity`) проверяется во всех путях заражения: `MobReplacementHandler.onEntityJoin` (спавн/загрузка), `ExistingMobReplacer` (старт волны), `MobReplacementHandler.forceInfect` (рейды). Снимается смертью (attachment живёт с сущностью) или `/outbreak immunity clear`.
+Иммунитет (`InfectionImmunity`, attachment `outbreak:infection_immunity`) проверяется во всех путях заражения: `MobReplacementHandler.onEntityJoin` (спавн/загрузка), `ExistingMobReplacer` (старт волны), `MobReplacementHandler.forceInfect` (рейды). Снимается смертью (attachment живёт с сущностью) или `/outbreak immunity clear`. С 1.4.4 (S75.1/S76.2): детёныш двух иммунных родителей рождается иммунным (`ImmunityInheritanceHandler` — проверка обоих родителей в событии разведения; у 8 «остальных мирных» носителей 27–34 лечение штатным средством возвращает исходный вид и ставит этот иммунитет; для дельфина/полярного медведя — только иммунитет, ванильные виды не разводятся).
 
 ## Превращение и смерть
 
