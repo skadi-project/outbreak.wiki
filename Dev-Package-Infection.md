@@ -27,7 +27,7 @@ stateDiagram-v2
     S1 --> [*]: антидот (cureChanceStageN) / смерть игрока (сброс, без copyOnDeath; 1.4 — и сброс частей, limb.resetOnDeath)
 ```
 
-Шанс заражения интерполируется линейно между `Wave1` и `Wave9`, после 9-й — значение `Wave9`, в Безумии — `Madness`. Дебаффы: пулы эффектов по волнам (`POOL_BASE`: Слабость, Медлительность; `POOL_MID`: + Тошнота, Усталость; `POOL_HIGH`: + Голод, Слепота; `POOL_FULL`: + Иссушение). Максимум одновременно — `maxDebuffs`; Слепота и Тошнота длится `debuffBlindnessSeconds`/`debuffNauseaSeconds`, остальные — до лечения.
+Шанс заражения интерполируется линейно между `Wave1` и `Wave9`, после 9-й — значение `Wave9`, в Безумии — `Madness`. Дебаффы: пулы эффектов по волнам (`POOL_BASE`: Слабость, Медлительность; `POOL_MID`: + Тошнота, Усталость; `POOL_HIGH`: + Голод, Слепота; `POOL_FULL`: + Иссушение). Максимум одновременно — `maxDebuffs`; Слепота и Тошнота длятся `debuffBlindnessSeconds`/`debuffNauseaSeconds`, а длительность любого боевого дебаффа (включая «постоянные» записи прошлых версий) ограничена потолком `debuffMaxSeconds` (60 с по умолчанию); шанс наложения умножен на `debuffApplyChance`.
 
 > **Заметка.** Классы частей тела (`Limb`, `LimbData`, `LimbDamageHandler`, `LimbEffectHandler`, `LimbsMedicalEffects`) формально лежат в корневом пакете, но по смыслу образуют ту же область «статус игрока» — описание: [Система частей тела](Dev-System-Limbs). Эффекты частей в `InfectionData` не пишутся (изоляция слоёв).
 
@@ -37,7 +37,7 @@ Attachment сериализуется (переживает перезапуск
 
 ## Конфиг
 
-`infectionHitChanceWave1/9/Madness`, `infectionStageSeconds`, `netherInfectionThresholdMinutes`, `cureChanceStage1/2/3`, `infectedMeatInfectionChance`, `debuffHitChance*`, `maxDebuffs`, `debuffBlindnessSeconds`, `debuffNauseaSeconds`, `playerImmunity`, `infectionDecay`, `maxInfection`.
+`infectionHitChanceWave1/9/Madness`, `infectionStageSeconds`, `netherInfectionThresholdMinutes`, `cureChanceStage1/2/3`, `infectedMeatInfectionChance`, `debuffHitChance*`, `maxDebuffs`, `debuffBlindnessSeconds`, `debuffNauseaSeconds`, `debuffMaxSeconds`, `debuffApplyChance`, `playerImmunity`, `infectionDecay`, `maxInfection`.
 
 ## Как расширять
 

@@ -22,6 +22,14 @@
 | `origin_chicken` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins chicken = 24 | облезлые перья, красный гребень тускнеет |
 | `origin_horse` | D | четвероногое | HorseModel | 64×64 | ✅ | MobOrigins horse = 25 | впалые бока, тёмная грива, копыта с гнилью |
 | `origin_rabbit` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins rabbit = 26 | свалявшийся мех, красные глаза |
+| `origin_bee` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins bee = 27 | полосатое тело с гнилью, обвисшие крылья |
+| `origin_dolphin` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins dolphin = 28 | серо-синяя кожа с пятнами гнили, плавники |
+| `origin_fox` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins fox = 29 | рыжая шкура с проплешинами, тёмные лапы |
+| `origin_goat` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins goat = 30 | серая шерсть клоками, рога с трещинами |
+| `origin_llama` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins llama = 31 | свалявшаяся шерсть, длинная шея в пятнах |
+| `origin_panda` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins panda = 32 | чёрно-белые пятна гнили, красные глаза |
+| `origin_polar_bear` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins polar_bear = 33 | белая шкура сквозь гниль, впалые бока |
+| `origin_wolf` | D | гуманоид | HumanoidModel | 64×64 | ✅ | MobOrigins wolf = 34 | серая шерсть с проплешинами, красные глаза |
 | `armadillo` | E | гуманоид | HumanoidModel | 64×64 | ✅ | zombie_variants/armadillo.json волна 8 | глиняные пластины |
 | `bomber` | E | гуманоид | HumanoidModel | 64×64 | ✅ | zombie_variants/bomber.json волна 7 | красно-оранжевый фитиль |
 | `brute` | E | гуманоид | HumanoidModel | 64×64 | ✅ | zombie_variants/brute.json волна 3 | охра, тёмная броня |
@@ -50,11 +58,11 @@
 | A. Базовый зомби | 1 |
 | B. Двойник игрока | 1 |
 | C. Носители: враждебные | 10 |
-| D. Носители: животные | 6 |
+| D. Носители: животные | 14 |
 | E. Виды | 14 |
 | F. Боссы | 5 |
 | G. Зомби-житель | 1 |
-| **Всего** | **38** |
+| **Всего** | **46** |
 
 ## См. также
 

@@ -72,7 +72,7 @@
 | `origin_stray` | C | 9 | `SkeletonModel` (`STRAY`) | 64×32 | |
 | `origin_cave_spider` | C | 10 | `SpiderModel` (`CAVE_SPIDER`) | 64×32 | мелкий, масштаб рендера |
 
-### D. Носители: животные
+### D. Носители: животные (14)
 
 | id | Группа | Origin | Модель | PNG | Заметка |
 | --- | :---: | :---: | --- | :---: | --- |
@@ -82,6 +82,14 @@
 | `origin_chicken` | D | 24 | `ChickenModel` | 64×32 | |
 | `origin_horse` | D | 25 | `HorseModel` | 64×64 | |
 | `origin_rabbit` | D | 26 | `RabbitModel` | 64×32 | мелкий, масштаб рендера |
+| `origin_bee` | D | 27 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_dolphin` | D | 28 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_fox` | D | 29 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_goat` | D | 30 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_llama` | D | 31 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_panda` | D | 32 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_polar_bear` | D | 33 | `HumanoidModel` | 64×64 | 1.4.4 |
+| `origin_wolf` | D | 34 | `HumanoidModel` | 64×64 | 1.4.4 |
 
 ### E. Виды (14)
 

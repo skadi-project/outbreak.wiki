@@ -10,11 +10,11 @@
 
 | Класс | Роль | Важные методы |
 |---|---|---|
-| `EventState` | SavedData `outbreak_event_state`: активные события → оставшиеся дни; конфликты; бросок шанса | `start`, `stop`, `onNewDay`, `chanceFor`, `effectiveDurationDays` |
+| `EventState` | SavedData `outbreak_event_state`: активные события → старт `gameTime` + длительность в тиках (`тип:старт:тики`); конфликты; бросок шанса | `start`, `stop`, `onNewDay`, `chanceFor`, `effectiveDurationDays` |
 | `SupplyDropHandler` | Ящик с припасами: поиск точки (радиусы из конфига), спавн, толпа зомби после вскрытия | `spawnCrate` |
 | `SupplyCrateBlock` / `SupplyCrateBlockEntity` | Блок и блочная сущность ящика | содержимое, `PlayerInteractEvent` |
 | `BloodMoonHandler` | Кровавая луна: множители здоровья/урона/спавна/толп; красное небо (синхронизируется `event_sync`) | `onEntityJoin`, `onServerTick` |
-| `BlueMoonHandler` | Голубая луна: зомби мирны, пока не спровоцированы | `onIncomingDamage` |
+| `BlueMoonHandler` | Голубая луна: зомби мирны, пока не спровоцированы (сброс цели у всех `Zombie`, отмена первого урона, провокация ударом) | `onServerTick`, `onIncomingDamage` |
 | `HordeHandler` | Орда: кольцо спавна (`hordeInnerRadius`..) вокруг игрока | `executeOnStart` |
 | `WaveStartAnnouncer` | Анонс волны: title + `wave_siren` | `onWaveStart` |
 
@@ -24,11 +24,11 @@
 
 ## Данные
 
-`EventState` — SavedData (переживает перезапуск). Позиция ящика — в блочной сущности.
+`EventState` — SavedData (переживает перезапуск); в NBT список `active` строк вида `тип:старт:тики` (старое `тип:дни` мигрирует маркером старта `-1`). Позиция ящика — в блочной сущности.
 
 ## Конфиг
 
-`eventSupplyDropBase`, `eventBloodMoonBase`, `eventBlueMoonBase`, `eventHordeBase`, `eventFogBase`, `eventChancePerWave`, `eventChanceMax`, `eventBloodMoonDays`, `eventBlueMoonDays`, `eventFogDays`, `supplyDrop*`, `supplyMedItems`, `supplyFoodItems`, `supplyAntidoteChance`, `supplyCrowd*`, `bloodMoon*`, `hordeBaseSize`, `hordePerWave`, `hordeInnerRadius`.
+`eventSupplyDropBase`, `eventBloodMoonBase`, `eventBlueMoonBase`, `eventHordeBase`, `eventFogBase`, `eventChancePerWave`, `eventChanceMax`, `eventBloodMoonDays`, `eventBlueMoonDays`, `eventFogDays`, `supplyDrop*`, `supplyLootMode`, `supplyBonusChance`, `supplyBonusItems`, `supplyMedItems`, `supplyFoodItems`, `supplyAntidoteChance`, `supplyCrowd*`, `bloodMoon*`, `hordeBaseSize`, `hordePerWave`, `hordeInnerRadius`.
 
 ## Как расширять
 
@@ -38,6 +38,8 @@
 
 - `onNewDay(world, false)` — для тестов: без случайных стартов.
 - Разовые события (`supply_drop`, `horde`) длятся 1 день независимо от конфига.
+- Кровавая и Голубая луны взаимоисключающие: запуск второй штатно останавливает первую (замена, один анонс нового события).
+- Толпа у ящика выходит только по первому вскрытию; повторное открытие/перезагрузка чанка её не дублируют.
 
 ## Тесты
 

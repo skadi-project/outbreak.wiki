@@ -12,23 +12,23 @@
 
 | Ключ | По умолчанию | Смысл |
 | --- | --- | --- |
-| `maxZombiesPerPlayer` | `100` | Сколько зомби допускается вокруг игрока. **`0` = без лимита** |
+| `maxZombiesPerPlayer` | `0` | Сколько зомби допускается вокруг игрока. **`0` = без лимита** |
 | `maxZombiesPerWorld` | `0` | Лимит на мир. **По умолчанию без лимита** |
 | `limitsWarnThreshold` | `150` | Порог предупреждения (не предел) |
 | `spawnBatchMaxPerTick` | `2` | Сколько зомби контроллер плотности добавляет за тик |
 | `throttleEnabled` | `true` | Мягкая пауза роста при низком TPS |
 | `throttleMinTps` / `throttleResumeTps` | `16` / `18` | Пороги включения и снятия паузы |
-| `densityBase` / `densityPerWave` | `20` / `6` | Цель плотности на волне 1 и прирост за волну |
+| `densityWaveStart` / `densityWaveIncrement` / `densityDayMultiplier` | `100` / `100` / `0.5` | Ночная цель обычного спавна на волне 1, прирост за полную волну (размазан по дням) и дневная доля |
 
-Предупреждение о рискованном значении выводится тремя способами: в комментарии к ключу в TOML, одной строкой в журнале сервера при загрузке и `/outbreak reload`, и отдельной строкой в `/outbreak cap`.
+Предупреждение о рискованном значении выводится тремя способами: в комментарии к ключу в TOML, одной строкой в журнале сервера при загрузке и `/outbreak reload`, и строкой при выполнении `/outbreak cap`/`/outbreak cap player`.
 
 ### Контроллер плотности
 
-Число зомби больше не упирается в ванильный лимит спавна: зомби мода не занимают лимит категории `MONSTER`. Вместо этого контроллер плотности добирает зомби вокруг каждого игрока до цели по волне (`densityBase + densityPerWave × (волна − 1)`), добавляя не больше `spawnBatchMaxPerTick` за тик.
+Число зомби больше не упирается в ванильный лимит спавна: зомби мода не занимают лимит категории `MONSTER`. Вместо этого контроллер плотности добирает зомби вокруг каждого игрока до цели по волне: ночная цель = `densityWaveStart` + `densityWaveIncrement × (волна − 1 + прожитые дни волны / 10)`; днём — `ceil(ночная × densityDayMultiplier)`. Добавляется не больше `spawnBatchMaxPerTick` за тик.
 
 Если сервер проседает ниже `throttleMinTps`, рост приостанавливается; при `throttleResumeTps` возобновляется. **Существующие зомби при этом не удаляются.** Отключить паузу: `throttleEnabled = false`.
 
-`/outbreak cap` задаёт верхнюю границу на игрока, а не цель контроллера. Например, на волне 6 с `cap=100` стандартная цель — 50. Чтобы изменить цель по волнам, настраивайте `densityBase` и `densityPerWave`. См. [спавн и замену мобов](Dev-System-Spawning).
+`/outbreak cap player <value>` задаёт верхнюю границу на игрока (`maxZombiesPerPlayer`), `/outbreak cap <value>` — мировой лимит (`maxZombiesPerWorld`); это границы, а не цель контроллера. Например, при стандартных `densityWaveStart` = 100 и `densityWaveIncrement` = 100 ночная цель на волне 1 — 100 зомби на игрока (дневная — 50), на волне 6 — 600–690 (дневная — 300–345), поэтому `cap player 100` ограничит поголовье сотней. Чтобы изменить цель по волнам, настраивайте `densityWaveStart`, `densityWaveIncrement` и `densityDayMultiplier`. См. [спавн и замену мобов](Dev-System-Spawning).
 
 ## Безумие и виральность
 
@@ -40,7 +40,7 @@
 
 ## Дебаффы
 
-`debuffHitChanceWave1/9/Madness` — шанс получить дебафф от удара; `maxDebuffs` — максимум одновременно; `debuffBlindnessSeconds`/`debuffNauseaSeconds` — длительность Слепоты и Тошноты (остальные эффекты постоянные, пока не вылечены).
+`debuffHitChanceWave1/9/Madness` — шанс получить дебафф от удара; `maxDebuffs` — максимум одновременно; `debuffBlindnessSeconds`/`debuffNauseaSeconds` — базовая длительность Слепоты и Тошноты; с 1.4.3 длительность любого боевого дебаффа ограничена потолком `debuffMaxSeconds` (по умолчанию 60 с), `debuffApplyChance` — множитель шанса наложения.
 
 ## Предметы лечения
 
@@ -102,7 +102,7 @@
 
 ## События
 
-Базовые шансы утром: `eventSupplyDropBase`, `eventBloodMoonBase`, `eventBlueMoonBase`, `eventHordeBase`, `eventFogBase`; рост с волной: `eventChancePerWave`, потолок `eventChanceMax`; длительности: `eventBloodMoonDays`, `eventBlueMoonDays` (сокращается с волнами), `eventFogDays`. Ящик: `supplyDropMinRadius/MaxRadius/Attempts`, `supplyMedItems`, `supplyFoodItems`, `supplyAntidoteChance`, `supplyCrowdTimerMinutes`, `supplyCrowdCount`. С 1.4.4: `supplyLootMode` (random|guaranteed — случайный лут с весами 3/3/2 и ванильным бонусом `supplyBonusChance` 50% из `supplyBonusItems`, или прежний фиксированный набор), `supplyBonusChance` (0–100), `supplyBonusItems` (6 id по умолчанию torch/coal/iron_ingot/wheat/wheat_seeds/stick), `supplyBonusWeight` (2), `supplyMedWeight` (3, ≥1 лекарство всегда), `supplyFoodWeight` (3, ≥1 еда всегда). Кровавая луна: `bloodMoonHealthMult/DamageMult/SpawnMult/CrowdMult`. Орда: `hordeBaseSize`, `hordePerWave`, `hordeInnerRadius`.
+Базовые шансы утром: `eventSupplyDropBase`, `eventBloodMoonBase`, `eventBlueMoonBase`, `eventHordeBase`, `eventFogBase`; рост с волной: `eventChancePerWave`, потолок `eventChanceMax`; длительности: `eventBloodMoonDays`, `eventBlueMoonDays` (сокращается с волнами), `eventFogDays`. Ящик: `supplyDropMinRadius/MaxRadius/Attempts`, `supplyMedItems`, `supplyFoodItems`, `supplyAntidoteChance`, `supplyCrowdTimerMinutes`, `supplyCrowdCount`. С 1.4.4: `supplyLootMode` (random|guaranteed — случайный набор или прежний фиксированный), `supplyBonusChance` (0–100), `supplyBonusItems` (6 id по умолчанию torch/coal/iron_ingot/wheat/wheat_seeds/stick). **Формула F09 (1.5.0):** в `random`-режиме `N = supplyMedItems + supplyFoodItems` (по умолчанию 7) стаков лекарств/еды: лекарств = `clamp(floor(N × supplyMedWeight / (supplyMedWeight + supplyFoodWeight)), 1, N−1)`, еды = `N − лекарств`; в каждом пуле предмет выбирается равновероятно. Отдельно остаются антидот (`supplyAntidoteChance` 35%) и антисептик (50%). Бонусный предмет из `supplyBonusItems` добавляется с эффективным шансом `clamp(round(supplyBonusChance × supplyBonusWeight / 2), 0, 100)`: дефолт `2` сохраняет `supplyBonusChance`, `1` — половина, `4+` — двойной с потолком 100%. Дефолтные веса 3/3/2 дают 3 стака лекарств, 4 еды и 50% бонуса. Кровавая луна: `bloodMoonHealthMult/DamageMult/SpawnMult/CrowdMult`. Орда: `hordeBaseSize`, `hordePerWave`, `hordeInnerRadius`.
 
 ## Мир
 

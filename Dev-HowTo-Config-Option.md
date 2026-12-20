@@ -13,12 +13,12 @@ public static final ModConfigSpec.DoubleValue WALKER_ARMOR = BUILDER
         .defineInRange("walkerArmor", 2.0, 0.0, 30.0);
 ```
 
-Виды: `define` (Boolean/String), `defineInRange` (Int/Double), `defineList`/`defineListAllowEmpty` (списки строк), `defineEnum`.
+Виды: `define` (Boolean/String), `defineInRange` (Int/Double), `defineList`/`defineListAllowEmpty` (списки строк).
 
 Правила:
 
 - Имя ключа — camelCase, совпадает с читаемым из TOML.
-- Значение по умолчанию — из таблицы 0.3 AGENT_PLAN.md (или обоснованное новое).
+- Значение по умолчанию — из таблицы 0.3 активного `agent/AGENT_PLANv1_5_0.md` (или обоснованное новое).
 - Диапазон обязателен для чисел — NeoForge валидирует и подставляет дефолт вне диапазона.
 - Комментарий `.comment(...)` попадает в TOML-файл.
 
@@ -29,6 +29,8 @@ public static final ModConfigSpec.DoubleValue WALKER_ARMOR = BUILDER
 ## Шаг 3. Документация
 
 Добавьте ключ в [справочник конфига](Ref-Config) (таблица соответствующего конфига) и, по смыслу, в [серверный конфиг](Config-Server).
+
+> **Не проверено сборкой.** Шаги руководства не проверялись отдельной сборкой в 1.5.0.
 
 ## Проверка
 

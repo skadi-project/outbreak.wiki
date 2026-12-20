@@ -6,14 +6,14 @@
 
 Outbreak **не публикует API-артефакт** (нет maven-репозитория): классы подключаются локально, совместимость между версиями не гарантируется (см. [точки расширения](Dev-Extension-Points)).
 
-Вариант 1 — jar-зависимость: соберите Outbreak (`./gradlew build` → `build/libs/outbreak-1.4.1.jar`), положите jar в `libs/` аддона:
+Вариант 1 — jar-зависимость: соберите Outbreak (`./gradlew build` → `build/libs/outbreak-1.5.0.jar`), положите jar в `libs/` аддона:
 
 ```groovy
 repositories {
     flatDir { dirs 'libs' }
 }
 dependencies {
-    implementation name: 'outbreak-1.4.1'
+    implementation name: 'outbreak-1.5.0'
 }
 ```
 
@@ -27,7 +27,7 @@ dependencies {
 [[dependencies.outbreak_addon]]
     modId="outbreak"
     type="required"
-    versionRange="[1.2.0,)"
+    versionRange="[1.5.0,)"
     ordering="AFTER"
     side="BOTH"
 ```

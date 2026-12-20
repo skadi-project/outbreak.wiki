@@ -1,6 +1,6 @@
 # Начало работы
 
-Как собрать и запустить мод. Подробная инструкция по установке окружения — в `ENV.md` в корне репозитория.
+Как собрать и запустить мод. Подробная инструкция по установке окружения — в `docs/_meta/ENV.md`.
 
 ## Требования
 
@@ -16,10 +16,10 @@
 ```bash
 ./gradlew build          # компиляция + jar в build/libs/
 ./gradlew test           # юнит-тесты (JUnit 5)
-./gradlew runGameTestServer  # 313 GameTest, сервер без экрана
+./gradlew runGameTestServer  # 469 GameTest, сервер без экрана
 ```
 
-Готовый jar: `build/libs/outbreak-1.4.1.jar`.
+Готовый jar: `build/libs/outbreak-1.5.0.jar` (имя берётся из `gradle.properties: mod_version`).
 
 ## Запуск в игре
 

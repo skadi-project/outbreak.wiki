@@ -35,6 +35,8 @@ case AMBUSH -> Config.SKILL_AMBUSH_WAVE.get();
 
 Все числа умения (радиусы, кулдауны) — новые ключи в `Config` по [how-to-add-config-option](Dev-HowTo-Config-Option).
 
+> **Не проверено сборкой.** Шаги руководства не проверялись отдельной сборкой в 1.5.0.
+
 ## Проверка
 
 ```bash

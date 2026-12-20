@@ -27,7 +27,7 @@
 | `outbreak:antiseptic` | AntisepticItem | Антисептик | Очищает заражённое мясо, 4 применения |
 | `outbreak:boss_serum` | MedicalItem (EPIC) | Редкая сыворотка | Трофей боссов, гарантированное лечение |
 | `outbreak:splint` | MedicalItem (UseKind.SPLINT) | Шина | 1.4 — чинит сломанную руку/ногу до `limb.splintRestore`; без переломов не тратится |
-| `outbreak:infected_zombie_egg` | InfectedZombieEggItem | Яйцо призыва (вкладке соответствует 35 стеков) | Призыв зомби мода: вид или носитель в компоненте `outbreak:zombie_spawn`; только Креатив ([Креатив и вкладка мода](About-Creative-Tab)) |
+| `outbreak:infected_zombie_egg` | InfectedZombieEggItem | Яйцо призыва (вкладке соответствует 43 стека) | Призыв зомби мода: вид или носитель в компоненте `outbreak:zombie_spawn`; только Креатив ([Креатив и вкладка мода](About-Creative-Tab)) |
 
 ## Прочие реестры
 
@@ -123,9 +123,10 @@
 
 | Что | Путь | Сколько |
 |---|---|---|
-| Основные текстуры | `assets/outbreak/textures/entity/infected_zombie/<id>.png` | 39 |
+| Основные текстуры | `assets/outbreak/textures/entity/infected_zombie/<id>.png` | 47 |
 | Слои свечения | `…/<id>_glow.png` | 17 |
 | Слои усиления | `…/<id>_empowered.png` | 5 |
+| Всего PNG | текстуры + слои (47 + 17 + 5) | 69 |
 | Гниль двойника | `assets/outbreak/textures/entity/zombie/double_rot.png` | 1 |
 
 Выбор текстуры по id (двойник → босс → вид → origin → база) выполняет

@@ -30,7 +30,7 @@
 
 ## Хранение
 
-`WaveState` — `SavedData` с именем `outbreak_wave_state`: `day`, `wave`, `madness`, `bossWave`. Состояние общее для мира: всегда читается из Верхнего мира (`overworld`), чтобы загрузка Нижнего мира не сбросила HUD.
+`WaveState` — `SavedData` с именем `outbreak_wave_state`: `day`, `wave`, `madness`, `bossWave`. Состояние общее для мира: всегда читается из Верхнего мира (`overworld`), чтобы загрузка Нижнего мира не сбросила HUD. `WaveEventState` — не SavedData, а статические поля `lastWorld`/`lastDay`/`lastWave` для отслеживания смены суток; сбрасываются в `OutbreakStateReset`.
 
 ## Тесты
 

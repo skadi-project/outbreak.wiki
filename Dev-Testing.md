@@ -10,13 +10,13 @@
 | Только юнит-тесты (JUnit 5) | `./gradlew test` |
 | Все GameTest (сервер без экрана) | `./gradlew runGameTestServer` |
 
-Последний прогон (релиз 1.4.0): 381 метод `@GameTest` в 55 классах, 36 юнит-тестов
+Последний прогон (1.5.0, S81.2): 469 методов `@GameTest` в 63 классах, 36 юнит-тестов
 JUnit 5 в `src/test` (включая `ResourceTextureTest`) и модульные тесты
 скриптов `python3 -m unittest discover -s scripts -p "test_*.py"`.
 GameTest падает сборкой при провале (сервер крашится по умолчанию при
 отсутствии тестов — включено в run-конфигурации ModDevGradle).
 
-## Что покрыто GameTest (55 классов, 381 метод `@GameTest`)
+## Что покрыто GameTest (63 класса, 469 методов `@GameTest`)
 
 | Класс | Система |
 |---|---|
@@ -25,7 +25,7 @@ GameTest падает сборкой при провале (сервер кра�
 | `EventSchedulerGameTest` | Планировщик событий, конфликты, длительность |
 | `BloodMoonGameTest` / `BlueMoonGameTest` | Множители лун |
 | `HordeFogGameTest` | Орда и туман |
-| `SupplyDropGameTest` | Ящик с припасами |
+| `SupplyDropGameTest` | Ящик с припасами; `randomModeWeightFormula` — формула F09 весов лекарств/еды/бонуса; `ModelGalleryGameTest` — 24 носителя в галерее |
 | `VillageRaidGameTest` / `VillagerProtectionGameTest` / `RemoteVillageGameTest` | Деревни |
 | `EndBlockGameTest` / `NetherGameTest` | Измерения |
 | `DimensionConfigGameTest` / `ErrorHandlingGameTest` | Конфиги, устойчивость |
@@ -49,6 +49,10 @@ GameTest падает сборкой при провале (сервер кра�
 | `LimbMedicalGameTest` | Шина (ломает/не тратится без перелома), бинт останавливает кровотечение, аптечка, естественная регенерация |
 | `LimbSyncGameTest` | Кодек-цикл пакета, здоровый снапшот, фильтр «отправлять только при изменении» |
 | `LimbCommandGameTest` | Команды `/outbreak limbs` / `clear` / `hurt` / `heal` через реальный диспетчер |
+| `AuditFixesGameTest` (батч `s79Audit`) | Регрессии исправлений 1.5.0: дефолт `wheat_seeds`, копия стека шлема, битый id дебаффа, guard `#`-тега `StorageIndex`, сброс статических очередей |
+| `VanillaRaidSuppressionGameTest`, `BossSerumGlintGameTest`, `CarrierGrammarGameTest`, `InfectedNameGameTest`, `InfectedVariantsGameTest`, `InfectedDropsGameTest`, `Cure`/`Immunity`-тесты (`AntidoteCureGameTest`, `InfectionImmunityGameTest`, `ImmunityCommandGameTest`) | Рейды/знамение, имена и дроп носителей, лечение мобов и иммунитет (1.3.1–1.4.4) |
+| `ZombieDensityGameTest`, `ZombieLimitsGameTest`, `ZombiePerfGameTest`, `ZombieGrowthGameTest`, `SpawnCapGameTest`, `SpawnDensityMatrixGameTest`, `UnlimitedSpawnGameTest`, `CapAccuracyGameTest`, `CapEnforcementGameTest`, `MobReplacementUnderCapGameTest`, `NaturalSpawnSubstitutionGameTest`, `WorldCompatGameTest` | Лимиты, контроллер плотности, совместимость миров |
+| `EventStateWorldGameTest`, `EventSchedulerGameTest`, `ErrorRecoveryGameTest`, `MedicalDebuffGameTest`, `MedicalLootGameTest`, `MobOriginsGameTest`, `PenConversionGameTest`, `SplintItemGameTest`, `CreativeProtectionGameTest` | События по мирам, устойчивость, лут, происхождение и прочее |
 
 Шаблон всех тестов: `data/outbreak/structure/empty_test.nbt`, батчи по системам (например `s93BloodMoon`).
 
@@ -75,12 +79,12 @@ public static void myCheck(GameHelper helper) {
 | `OutbreakTest` | 16 | Наличие `modId`, класса конфига и его ключей (`spawnInfected`, `viral*`, `infection*` и др.) |
 | `WaveCalculatorTest` | 10 | Расчёт волны и Безумия по суткам (0, 9, 10, 29, 30, 99, 100, 110) |
 | `ItemTextureTest` | 3 | Текстура сыворотки существует, PNG и с малой палитрой; модель каждого предмета указывает на существующую текстуру |
-| `ResourceTextureTest` | 5 | Ресурсы релиза 1.3.0: каждая текстура — квадратный PNG до 128×128 и 64 КБ, декодируется и не является чистым пурпурным заполнителем (248, 0, 248), `.mcmeta` структурно корректны, каждая текстура предметов отражена в `docs/textures/MAPPING.md`, текстуры модели блока разрешаются в файлы |
+| `ResourceTextureTest` | 5 | Ресурсы релиза 1.3.0: каждая текстура — квадратный PNG до 128×128 и 64 КБ, декодируется и не является чистым пурпурным заполнителем (248, 0, 248), `.mcmeta` структурно корректны, каждая текстура предметов соответствует зарегистрированному предмету или слою яйца (журнал `MAPPING.md` удалён в Clear `e7e700f`), текстуры модели блока разрешаются в файлы |
 | `SimpleTest` | 2 | Санитарная проверка окружения |
 
 ## Ручная проверка в игре
 
-`/outbreak wave N`, `/outbreak day 100` (Безумие), `/outbreak infect @s 2`, `/outbreak event start <type>`, `/outbreak stress 100` — быстрый прогон состояний. Внешний вид смотрится командой `/outbreak gallery all` (стенд моделей), одна модель — `/outbreak model <id>`, усиленный облик — `/outbreak model <id> <круг>`. Замер FPS — `/outbreak perf measure <сек>`. Всё, что требует экрана (HUD, текстуры, звуки), — проверяет человек по `docs/_meta/REVIEW.md`.
+`/outbreak wave N`, `/outbreak day 100` (Безумие), `/outbreak infect @s 2`, `/outbreak event start <type>`, `/outbreak stress 100`, `/outbreakstate` — быстрый прогон состояний. Внешний вид смотрится командой `/outbreak gallery all` (стенд моделей), одна модель — `/outbreak model <id>`, усиленный облик — `/outbreak model <id> <круг>`. Замер FPS — `/outbreak perf measure <сек>`. Всё, что требует экрана (HUD, текстуры, звуки), — проверяет человек по `docs/_meta/REVIEW.md`.
 
 ## Исходники
 
@@ -92,4 +96,4 @@ public static void myCheck(GameHelper helper) {
 
 - [Отладка](Dev-Debugging) — отладка
 - [Производительность внешнего вида](Dev-Model-Performance) — замер FPS
-- `PROGRESS.md` — журнал прогонов
+- `agent/PROGRESSv1_5_0.md` — журнал прогонов активной версии

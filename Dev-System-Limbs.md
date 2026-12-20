@@ -90,7 +90,7 @@ applyToLimb(data, pick(weights, random), transferred);
 
 ## Тесты
 
-`LimbDataGameTest` (NBT-цикл, старые миры), `LimbDamageGameTest` (направления, стихии, падения, перелив, смерть/предупреждение головы, Творческий, выключатель), `LimbEffectGameTest` (модификаторы, прыжок, спринт, эффекты, кровотечение, изоляция от `InfectionData`), `LimbMedicalGameTest` (шина, бинт, аптечка, регенерация), `LimbSyncGameTest` (кодек, фильтр изменений), `LimbCommandGameTest` (команды через реальный диспетчер). Итого 65 GameTest-методов.
+`LimbDataGameTest` (NBT-цикл, старые миры), `LimbDamageGameTest` (направления, стихии, падения, перелив, смерть/предупреждение головы, Творческий, выключатель), `LimbEffectGameTest` (модификаторы, прыжок, спринт, эффекты, кровотечение, изоляция от `InfectionData`), `LimbMedicalGameTest` (шина, бинт, аптечка, регенерация), `LimbSyncGameTest` (кодек, фильтр изменений), `LimbCommandGameTest` (команды через реальный диспетчер). Итого 66 GameTest-методов в шести limb-классах (11+12+20+16+3+4) плюс 8 регрессионных в `AuditFixesGameTest`.
 
 ## Исходники
 

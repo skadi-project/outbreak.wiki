@@ -19,6 +19,8 @@
 | `heartbeatEnabled` | логический | `true` | — | Звук сердцебиения при заражении (чаще и громче с каждой стадией) |
 | `screenEffectsEnabled` | логический | `true` | — | Пульсирующее затемнение экрана при заражении (красная overlay на 3-й стадии) |
 | `symptomsBadgeEnabled` | логический | `true` | — | Бейдж стадии заражения на HUD |
+| `infectionTimerEnabled` | логический | `true` | — | Таймер заражения в HUD: в Нижнем мире до первого заражения — время до порога exposure, при идущем заражении — время до перехода стадии |
+| `infectionTimerNetherOnly` | логический | `true` | — | Показывать таймер exposure в Нижнем мире только до первого заражения (а таймер стадии — в любом мире); `false` — показывать таймер exposure и в Верхнем мире |
 
 ## Внешний вид зомби
 
@@ -64,6 +66,8 @@ hudY = 12
 hudScale = 1.5
 hudShowCap = true
 heartbeatEnabled = false
+infectionTimerEnabled = true
+infectionTimerNetherOnly = true
 customModels = true
 modelGlow = true
 customZombieVillager = true

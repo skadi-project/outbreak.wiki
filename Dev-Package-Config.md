@@ -10,8 +10,8 @@
 
 | Класс | Роль | Важные члены |
 |---|---|---|
-| `Config` | 181 ключ геймплея (1.4: +секция `[limb]`, 19 ключей) | `SPEC`, статические `*Value`-поля |
-| `ClientConfig` | 16 ключей HUD, симптомов, внешнего вида и силуэта частей | `SPEC` |
+| `Config` | 204 ключа геймплея (включая секции `[cure]`, `[drops]`, `[limb]` из 19 ключей и ключи внешнего вида/лимитов) | `SPEC`, статические `*Value`-поля |
+| `ClientConfig` | 18 ключей HUD, таймеров заражения, симптомов, внешнего вида и силуэта частей | `SPEC` |
 
 ## Как это работает
 
@@ -19,9 +19,9 @@
 
 ## Данные
 
-Файл `config/outbreak-common.toml` (один на запуск, без секций — все ключи в корне) и `config/outbreak-client.toml`.
+Файлы `config/outbreak-common.toml` (один на запуск; ключи без точки лежат в корне, а `cure.*`, `drops.*`, `limb.*` — в секциях `[cure]`, `[drops]`, `[limb]`) и `config/outbreak-client.toml`.
 
-Клиентские ключи внешнего вида: `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`. `customModels` и `modelGlow` читаются рендерером на каждом кадре, поэтому `false` действует сразу после переключения. Полные таблицы — [справочник конфига](Ref-Config).
+Клиентские ключи таймеров: `infectionTimerEnabled`, `infectionTimerNetherOnly`; внешнего вида: `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`. `customModels` и `modelGlow` читаются рендерером на каждом кадре, поэтому `false` действует сразу после переключения. Полные таблицы — [справочник конфига](Ref-Config).
 
 ## Как расширять
 
@@ -48,9 +48,9 @@
 - `limitsWarnThreshold` — порог предупреждения;
 - `spawnBatchMaxPerTick` — размер пачки контроллера;
 - `throttleEnabled`, `throttleMinTps`, `throttleResumeTps` — мягкая пауза роста;
-- `densityBase`, `densityPerWave` — цель плотности вокруг игрока;
+- `densityWaveStart`, `densityWaveIncrement`, `densityDayMultiplier` — ночная цель плотности вокруг игрока и дневная доля;
 - `perfTpsTarget` — цель производительности для отчётов.
 
-Предупреждения о больших значениях — `Config.warnLargeLimits()` на `ModConfigEvent.Loading` и `Reloading`. Класс `Config` подписан на шину как `MOD`; до 1.2.1 подписки не было, и обработчик конфига не вызывался никогда.
+Предупреждения о больших значениях — `Config.warnLargeLimits()` на `ModConfigEvent.Loading` и `Reloading`. Класс `Config` подписан на шину `@EventBusSubscriber(modid = Outbreak.MODID)` и слушает `ModConfigEvent.Loading`/`Reloading`; событие само направляется на мод-шину по типу `IModBusEvent` (явный `bus = Bus.MOD` не нужен и удалён в 1.5.0).
 
 Семантика лимитов вынесена в `ZombieLimits`: `perPlayer`, `perWorld`, `remainingForPlayer`, `remainingInWorld`, `budgetOrUnlimited`, `effective`, `display`. Ключевое правило: `0` = «без лимита», а не «ноль зомби».

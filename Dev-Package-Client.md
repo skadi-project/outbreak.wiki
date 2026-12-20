@@ -4,7 +4,7 @@
 
 ## Назначение
 
-Только отображение. Все данные приходят пакетами (`wave_sync`, `zombie_sync`, `infection_sync`, `event_sync`); расчётов геймплея на клиенте нет.
+Только отображение. Все данные приходят пакетами (`wave_sync`, `zombie_sync`, `infection_sync`, `event_sync`, `limb_sync`); расчётов геймплея на клиенте нет.
 
 ## Ключевые классы
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `WaveHUD` / `WaveHUDRenderer` | Индикатор волны (клиентский конфиг `hud*`) | `onRenderGuiPost` (`RenderGuiEvent.Post`) |
 | `WaveHUDPacketHandler` | Приём `wave_sync`/`zombie_sync` | обновление клиентского состояния |
-| `InfectionSymptomsHandler` | Сердцебиение (`heartbeatEnabled`), затемнение экрана, бейдж стадии | `onClientTickPost`, `onRenderGuiPost` |
+| `InfectionSymptomsHandler` | Сердцебиение (`heartbeatEnabled`), затемнение экрана, бейдж стадии, таймеры заражения/Нижнего мира (`infectionTimerEnabled`, `infectionTimerNetherOnly`) | `onClientTickPost`, `onRenderGuiPost` |
 | `EventClientHandler` / `EventClientState` | Эффекты событий: туман, цвет неба кровавой луны | `onComputeFogColor`, `onRenderFog`, `onClientTick` |
 | `InfectedZombieClient` | Регистрация рендереров зомби (`InfectedZombieRenderer`, `InfectedZombieVillagerRenderer`) | `onRegisterRenderers` |
 | `InfectedZombieRenderer` | Текстура зомби по `TextureRegistry`; навешивает три слоя; масштаб модели босса | `getTextureLocation`, `scale` |
@@ -45,7 +45,7 @@ flowchart LR
 
 ## Конфиг
 
-Клиентский (`ClientConfig`): `hudEnabled`, `hudX`, `hudY`, `hudScale`, `hudShowCap`, `heartbeatEnabled`, `screenEffectsEnabled`, `symptomsBadgeEnabled`, `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`, `limbHudEnabled`, `limbHudX`, `limbHudY`, `limbHudScale`.
+Клиентский (`ClientConfig`): `hudEnabled`, `hudX`, `hudY`, `hudScale`, `hudShowCap`, `heartbeatEnabled`, `screenEffectsEnabled`, `symptomsBadgeEnabled`, `infectionTimerEnabled`, `infectionTimerNetherOnly`, `customModels`, `modelGlow`, `customZombieVillager`, `maxFpsDropPercent`, `limbHudEnabled`, `limbHudX`, `limbHudY`, `limbHudScale`.
 
 Внешний вид:
 - `customModels=false` — рендерер отдаёт текстуру 1.0; слои проверяют ту же настройку и не рисуются.
